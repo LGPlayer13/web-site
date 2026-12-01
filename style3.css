@@ -233,11 +233,13 @@ article {
     text-align: center;
     text-decoration: none;
     transition: letter-spacing 0.25s ease;
+    box-shadow: 1px 1px 3px #ffffff inset;
     
     &:hover {
         color: white;
         background: var(--hue);
         letter-spacing: 1px;
+        box-shadow: none;
     }
 }
 
@@ -252,8 +254,7 @@ nav a {
     background: var(--bgHue);
     border-width: 2px;
 
-    &:first-child {border-style: solid none solid solid;}
-    &:last-child {border-style: solid solid solid none;}
+    &:first-child, &:last-child {border-style: solid;}
 }
 
 .hotlinks a {
@@ -267,14 +268,12 @@ nav a {
     text-decoration: none;
     text-shadow: 1.25px 1.25px 2px black;
     transition: letter-spacing 0.25s ease, color 0.25s, box-shadow 0.25s ease;
-    box-shadow: 3px 3px var(--darkHue), 0 0 7px var(--ss) rgba(255,255,255,0.6) inset;
+    box-shadow: 3px 3px var(--darkHue), 1px 1px 2px white inset;
     --dim: 0.25;
-    --ss: 2px;
     
     &:hover {
-        color: var(--bgHue);
-        letter-spacing: 1px;
-        --ss: 6px;
+        letter-spacing: 2px;
+        box-shadow: 3px 3px var(--darkHue), -1px -1px 2px white inset;
     }
 
     & span {
@@ -517,7 +516,7 @@ div:has(#links) > .bubble {
 
 /* IMAGES */
 
-.decor, .gif {
+.decor, .inside-decor, .gif {
     position: absolute;
     width: auto;
     filter: drop-shadow(2px 2px rgba(0,0,0,0.6));
@@ -597,6 +596,11 @@ article hr {
 }
 div.blurb {padding: 0 6px;}
 
+b.lg {
+    color: white;
+    text-shadow: 0 1px 3px var(--hue), 0 -1px 3px var(--hue), 1px 0 3px var(--hue), -1px 0 3px var(--hue);
+}
+
 /* GAME PAGES */
 
 #gameInfo {
@@ -627,7 +631,7 @@ div.blurb {padding: 0 6px;}
     overflow: auto;
 }
 
-marquee {
+#container > marquee {
     color: white;
     background: var(--hue);
     margin: 0 0 3px;
@@ -635,10 +639,11 @@ marquee {
     white-space: nowrap;
     box-shadow: 3px 3px var(--darkHue);
     overflow: hidden;
-}
-marquee::selection {
-    color: black;
-    background: var(--bgHue);
+
+    &::selection {
+        color: black;
+        background: var(--bgHue);
+    }
 }
 
 ul.row {

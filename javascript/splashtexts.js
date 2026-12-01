@@ -311,7 +311,6 @@ var splashes = [
     "Remember, there's always money in the banana stand.", // arrested devlopment
     "He's a racist. Wait- wait, that's someone else!", // tally hall quote
     "I am approximately 3 seconds away from wreaking havoc on my undergarments.", // penguinz0 quote
-    "It's not a masterpiece, it's a mistake.", // jelly-flavored bean
     "555 indicates a fake phone number, plus the rest of it is different every time the page is refreshed.", // from some reddit post on r/deltarune
     "Delaware ratified the U.S. Constitution in 1787.", // from a codeHS python assignment
     "You cannot verify a level if it has a start pos.", // geometry dash
@@ -333,7 +332,7 @@ var splashes = [
     "How we you take i a little a place it La A Little I took a like... On did.", // matt rose
     "You're a cinephile, I watch Family Guy.", // tame impala lyric
     "Hang on while Windows reports the problem to Microsoft..", // microslop
-    "Water, fire, air, and dirt. Fuckin' magnets, how do they work?", // insane clown posse
+    "Water, fire, air, and dirt. F***in' magnets, how do they work?", // insane clown posse
     "And so begins the revolution.", // ouya
     "I wake up, then I go to bed! I wake up, then I go to bed! I wake up, then I go to bed!", // wait there's things that i still haven't said
     "I don't really know what to put here. This backing track is pretty dang cool.", // jeremy
@@ -377,6 +376,11 @@ var splashes = [
     "Despite what the blog says, we use MM/DD/YYYY around these parts.", // true...
     `When the <b>Karate</b> is <b>man</b> !`, // quick hands
     "Did you know that me and hyphen met through a failed Minecraft SMP?", // true...
+    "Mega game? Yeah, it sure was", // from the failed lg productions and megagames llc merger
+    "Goerge lore is dark as hell bro, his mom KICKED HIM OUT? Lgame-maker are you on you're emo arc?", // a poorly written comment on the old george lore project
+    "home is Where The your house is", // gerald house
+    "I wash my hands of the whole deal.", // up in Disturbed
+    "Louis... my purse is rubbing on your mouth...", // pecan 2
     "We've got the vision, now let's have some fun."
     // "Overrated band... you will want to slit your wrists listening to [Radiohead's] music" and i took that personally
     // i find this quote funny, but it's too sensitive and kinda makes me upset thinking about it

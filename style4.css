@@ -1,0 +1,670 @@
+@import url('https://fonts.googleapis.com/css2?family=Varela&display=swap'); /* MAIN FONT */
+@import url('https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap'); /* BLOG FONT */
+
+:root {
+    --hue: #006293;
+    --darkHue: #171136;
+    --bgHue: #e1f0f6;
+    --linkHue: #006293;
+
+    --delay: 0s;
+    --blur: 0;
+}
+html {
+    scrollbar-color: var(--hue) var(--bgHue);
+}
+
+body {
+    color: black;
+    background: url(/images/backgrounds/cloudySkies.png) fixed no-repeat center/cover;
+    margin: 0;
+    text-align: center;
+    font-family: "Varela", sans-serif;
+    overflow-x: hidden;
+}
+
+.bgimg {display: none !important;}
+
+/* CORE ELEMENTS */
+
+#container {
+    position: relative;
+    margin: .5rem auto 3rem;
+    max-width: var(--width);
+    z-index: 1;
+    --width: 55rem;
+
+    &::selection {
+        color: white;
+        background: var(--hue);
+    }
+}
+
+main {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+a:not(.off) {color: var(--linkHue);}
+a:hover {text-decoration: none;}
+
+/* header and footer */
+
+header {
+    position: relative;
+    & .banner {
+        border: 1px solid black;
+        width: calc(100% - 2px);
+        box-shadow: 0 2px black;
+    }
+}
+
+nav {
+    display: none;
+    background: linear-gradient(to bottom, white, transparent);
+    border: 1px solid black;
+    margin-top: -6px;
+    padding: 3px 3.5em;
+    font-size: large;
+    box-shadow: 0 2px black;
+    gap: 3em;
+}
+nav#theWorks {
+    display: flex;
+    background: var(--darkHue);
+    border-radius: 12px;
+
+    & a:first-child {border-radius: 10px 0 0 10px;}
+    & a:last-child {border-radius: 0 10px 10px 0;}
+}
+
+footer {
+    opacity: 0.9;
+    color: var(--color);
+    margin-top: 4em;
+    text-shadow: 1.25px 1.25px 1px var(--shadow);
+    --color: white;
+    --shadow: black;
+    
+    & span {margin: 0 8px;}
+}
+footer a {color: var(--color) !important;}
+
+main > h1, h3.article-two {
+    color: white;
+    background: var(--hue);
+    margin: 0 0 3px;
+    padding: 10px;
+    text-align: left;
+    text-shadow: 3px 3px var(--darkHue);
+    box-shadow: 3px 3px var(--blur) var(--darkHue);
+}
+main > h1 {grid-column: 1 / -1;}
+
+/* ARTICLES (grid boxes) */
+
+.article-wide {grid-column: 1 / -1;}
+.article-half {grid-column: span 3;}
+.article-two {grid-column: span 4;}
+.article-one {grid-column: span 2;}
+
+article {
+    position: relative;
+    background: var(--bgHue);
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 0 0 9px;
+    text-align: left;
+    box-shadow: 0 2px black;
+    
+    & a:not(.bubble):hover {
+        color: white;
+        background: var(--hue);
+    }
+
+    &:not(:has(h2)) {
+        padding: 0;
+    }
+}
+
+article > h2, details.big summary {
+    color: white;
+    background: var(--hue);
+    margin: 0;
+    padding: 2px 10px;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: left;
+    text-shadow: 0 2px black;
+    
+    &:first-child {
+        border-radius: 4px 4px 0 0;
+    }
+    
+    & span {
+        margin-left: .5em;
+        font-weight: initial;
+        font-size: small;
+    }
+}
+article summary {cursor: pointer;}
+article > h3, details > h3 {margin: 1em;}
+
+details:not([class]) {
+    background: white;
+    border: 1px dotted var(--darkHue);
+    margin: 1em;
+    padding: 8px;
+
+    & p {
+        font-size: 14px;
+        text-indent: 0;
+    }
+}
+details.info {
+    & p {
+        padding: 0 1.5em;
+        text-indent: 0;
+    }
+
+    & summary {
+        background: rgba(0,0,0,0.2);
+        border-radius: 6px;
+        margin: 1em;
+        padding: 4px 8px;
+        font-weight: normal;
+    }
+}
+
+main h1, main > h3, article h2, article summary {
+    &::selection, span::selection {
+        color: black;
+        background: var(--bgHue);
+    }
+}
+
+article {
+    & p {
+        padding: 0 10px;
+        text-indent: 1.5em;
+    }
+    & p[class^="left"], p.righty {text-indent: 0;}
+    & p.leftyy {padding: 0 1.17em;}
+
+    & p.righty {text-align: right;}
+    
+    & q, .centered-text { /* quotes and centered text */
+        display: block;
+        text-align: center;
+        text-indent: 0 !important;
+    }
+}
+
+/* article classes */
+
+.flex, .flex-column {
+    display: flex;
+    flex-wrap: wrap;
+
+    & > a {flex: 1;}
+}
+.flex-column {flex-direction: column;}
+.full-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scrollable {
+    max-height: var(--max); /* wish there was a better way to do this, but i'm stuck hard-coding for now :( */
+    overflow: auto;
+    --max: unset;
+}
+
+.links {
+    display: flex;
+    padding: 9px;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.links > a {
+    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%);
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 7px 1em;
+    font-size: larger;
+    transition: letter-spacing 0.25s ease;
+    box-shadow: 0 1px black;
+    
+    &:hover {
+        color: white;
+        background: var(--hue);
+        letter-spacing: 1px;
+    }
+}
+
+.hotlinks {gap: 8px;}
+
+.hotlinks a {
+    flex: 1;
+    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%) center/cover;
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: larger;
+    font-weight: bold;
+    transition: letter-spacing 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 3px black;
+    --dim: 0.25;
+    
+    &:hover {
+        letter-spacing: 2px;
+        box-shadow: 3px 3px var(--darkHue), -1px -1px 2px white inset;
+    }
+
+    & span {
+        display: table-cell;
+        vertical-align: middle;
+    }
+}
+
+
+.art {
+    display: flex;
+    margin: 1em;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    --col: 3;
+
+    & a {width: calc((100% / var(--col)) - 5px);}
+    & img {
+        border: 1px dotted var(--hue);
+        width: stretch;
+        width: -moz-available;
+        height: calc(730px / var(--col));;
+        object-fit: cover;
+    }
+}
+
+.background {
+    background-image: linear-gradient(rgba(0,0,0,var(--dim))), var(--bg) !important;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 2px black, 0 -2px 7px 2px rgba(255,255,255,0.5) inset;
+    --dim: 0.6;
+}
+
+/* BUBBLES */
+
+.bubble {
+    display: inline-block;
+    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%);
+    border: 1px solid black;
+    border-radius: 4px;
+    margin: 5px 10px;
+    padding: 4px 1.5em;
+    width: fit-content;
+    font-size: large;
+    font-weight: bold;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 2px black;
+}
+.bubble:not(.off):hover, .hotlinks a:hover {
+    color: white;
+    background: var(--hue);
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+div:has(#links) > .bubble {
+    margin: 3px 0;
+    padding: 3px 0;
+    width: stretch;
+    width: -moz-available;
+}
+
+/* EXTRA LINKS */
+
+.headBack {
+    position: fixed;
+    margin: 0;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+}
+.goHome {
+    position: fixed;
+    color: black !important;
+    background: var(--bg);
+    padding: 2px 5px;
+    top: 20px;
+    left: 20px;
+    font-size: larger;
+    text-align: left;
+    --bg: transparent;
+}
+
+.flexlinks {
+    display: flex;
+    margin: 0 1em;
+    text-align: center;
+}
+.flexlinks a {
+    display: inline-block;
+    flex: 1;
+    color: black;
+    background: var(--hue2);
+    border: 2px solid var(--hue);
+    border-radius: 8px;
+    margin: 3px;
+    padding: 5px;
+    text-decoration: none !important;
+
+    &:hover {
+        background: var(--hue) !important;
+        border-color: var(--hue) !important;
+    }
+}
+
+#extras {
+    display: flex;
+    margin-top: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+#extras a {
+    display: inline-block;
+    background: var(--bgHue);
+    border: 1px solid var(--hue);
+    border-radius: 16px;
+    margin: 2px 0.25em;
+    padding: 2px 3em;
+    min-width: 150px;
+    width: fit-content;
+    text-decoration: none;
+    box-shadow: 0 2px black;
+
+    & img {
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
+    &:hover {
+        color: white;
+        background: var(--hue);
+    }
+}
+
+/* CHAR LINKS */
+
+.charLink {
+    position: absolute;
+    width: var(--width);
+    
+    & img {
+        width: 100%;
+        object-fit: contain;
+        transition: filter 0.2s, transform 0.2s;
+        filter: drop-shadow(4px 4px var(--darkHue));
+    }
+}
+.charLink span {
+    opacity: 0;
+    color: white;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1.25px 1.25px 2px black;
+    pointer-events: none;
+    transition: opacity 0.2s, bottom 0.2s;
+    z-index: 1;
+}
+
+.charLink:hover {
+    & img {
+        transform: scale(1.015);
+        filter: drop-shadow(4px 4px var(--darkHue)) drop-shadow(0 0 6px white) brightness(110%);
+    }
+    & span {
+        opacity: 1;
+        bottom: -10px;
+    }
+}
+
+/* LINK BUBBLES */
+
+.linkBubble {
+    display: block;
+    color: white !important;
+    position: relative;
+    background-image: linear-gradient(rgba(0,0,0,0.3)), var(--bg);
+    background-position: var(--pos);
+    background-size: cover;
+    border: 3px solid black;
+    border-radius: 16px;
+    margin: 5px;
+    width: 45%;
+    text-align: left;
+    text-decoration: none !important;
+    transition: border 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 0 white inset, 0 2px 5px rgba(6,5,6,0.6);
+    --pos: center;
+}
+.linkBubble:hover {
+    border-color: white;
+    box-shadow: 0 0 24px white inset, 0 2px 5px rgba(139,109,151,0.6);
+}
+
+.linkBubble p {
+    margin: 5px 0;
+    padding: 0 8px 5px;
+    font-size: 16px;
+}
+
+.linkBubble h3 {
+    background: rgba(0,0,0,0.5);
+    border-radius: 13px 13px 0 0;
+    margin: 0;
+    padding: 5px 8px;
+    font-size: 24px;
+}
+
+.linkBubble span {
+    opacity: 0;
+    margin-left: 5px;
+    font-size: 18px;
+    font-family: "Varela Round", sans-serif;
+    transition: opacity 0.2s;
+}
+.linkBubble:hover span, span.urgent, span.float {opacity: 1;}
+.linkBubble span.urgent {color: #ff40a9;}
+.linkBubble span.float {float: right;margin-top: 5px;}
+
+/* IMAGES */
+
+.decor, .inside-decor, .gif {
+    position: absolute;
+    width: auto;
+    filter: drop-shadow(2px 2px rgba(0,0,0,0.6));
+}
+.gif {image-rendering: pixelated;}
+
+#logo, .gridBox img, .gamelogo, a:has(.art) {
+    filter: drop-shadow(4px 4px 4px rgba(0,0,0,0.6));
+}
+
+.bgimg {
+    opacity: 0;
+    position: fixed;
+    width: auto;
+    height: auto;
+    top: 100px;
+    left: 100px;
+    pointer-events: none;
+    animation: fadeloop 5s ease infinite;
+    animation-delay: var(--delay);
+    z-index: -1;
+}
+
+.hangingDecor {
+    opacity: 0.3;
+    background: var(--img) repeat-x;
+    background-size: 25%;
+    position: fixed;
+    width: 100%;
+    height: 30%;
+    top: 0;
+    left: 0;
+    animation: fellOff 1s ease;
+    z-index: -1;
+}
+
+/* HORIZONTAL LINES */
+
+hr {border: 0;}
+
+#container > hr {
+    border-bottom: 6px dotted rgba(0,0,0,0.6);
+    margin: 8px auto;
+    width: 15%;
+}
+article hr {
+    border-bottom: 2px dashed var(--darkHue);
+    margin: 1em auto;
+    width: 90%;
+}
+
+/* TEXT STYLING */
+
+.hotpink {
+    color: transparent;
+    background-image: linear-gradient(90deg, #c790fe, #fe5c96);
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(1.25px 1.25px 1px black);
+}
+.solidpink {
+    opacity: 0.9;
+    margin: 0 0 1em;
+    font-style: italic;
+}
+.solidpink, #blogText::after {color: #e4bde5;}
+
+.blurb, small { /* 'small' is typically used, but the class is for special cases */
+    color: #333;
+    line-height: 1.1;
+    text-align: left;
+}
+.blurb {
+    margin-top: 8px;
+    font-size: smaller;
+}
+
+p.blurb {
+    margin-bottom: 0;
+    text-indent: 0;
+}
+div.blurb {padding: 0 6px;}
+
+b.lg {
+    color: white;
+    text-shadow: 0 1px 3px var(--hue), 0 -1px 3px var(--hue), 1px 0 3px var(--hue), -1px 0 3px var(--hue);
+}
+
+/* GAME PAGES */
+
+#gameInfo {
+    grid-column: 1 / -1;
+    margin-bottom: -4px;
+    text-align: left;
+
+    & a:hover {background: var(--hue);}
+}
+
+.updatelog {
+    max-height: 280px;
+    overflow: auto;
+}
+.version {margin: 1em 0;}
+
+/* MISC. RULES */
+
+.off {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.scroll {
+    margin: 0;
+    padding: calc(1em - 10px) 0;
+    max-height: var(--max);
+    overflow: auto;
+}
+
+#container > marquee {
+    background: var(--bgHue);
+    border: 1px solid black;
+    margin-top: 1em;
+    padding: 2px;
+    white-space: nowrap;
+    box-shadow: 0 1px black;
+    overflow: hidden;
+}
+
+ul.row {
+    display: flex;
+    padding: 0 2.5em;
+    flex-wrap: wrap;
+    gap: 0 1em;
+}
+li {padding-right: 1em;}
+
+/* ANIMATIONS */
+
+@keyframes bgScroll {
+    100% {background-position: 0, var(--scroll) var(--scroll);}
+}
+
+@keyframes scrollingText {
+    0% {transform: translateX(100%);}
+    100% {transform: translateX(-100%);}
+}
+
+@keyframes fadeloop {
+    0% {opacity: 0;}
+    50% {opacity: 0.3;}
+    100% {opacity: 0;}
+}
+
+@keyframes hover {
+    0%, 100% {transform: translate(0, 0);}
+    50% {transform: translate(0, var(--reach));}
+}
+
+@keyframes fellOff {
+    from {transform: translateY(-50px);}
+    to {}
+}
+
+@keyframes portalSpin {
+    100% {transform: rotate(360deg);}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, .charLink, .charHover, .hangingLeaves, #shrinePortal, #sumicChannel {
+        animation: none !important;
+    }
+}
+@media screen and (max-width: 1280px) {
+    .decor, .gif, .charLink, .sparky {
+        display: none;
+    }
+}

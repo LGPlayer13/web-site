@@ -88,15 +88,12 @@
                 padding: 0;
             }
             #postBoard {
-                position: absolute;
                 background: #e9e9df;
                 border: 2px solid #4a5241;
-                border-radius: 12px;
-                width: 55%;
-                bottom: -32px;
-                right: -15px;
+                border-radius: 8px;
+                margin: 10px 10px 9px;
+                width: fit-content;
                 box-shadow: 2px 2px #1a1c16;
-                transform: rotate(-1deg);
             }
             
             #recentpostlistdiv {
@@ -108,6 +105,7 @@
                     padding: 0;
                     list-style-type: none;
                 }
+                
                 & li {
                     padding: 1px 15px;
                     width: auto;
@@ -137,7 +135,7 @@
             
             #status {
                 position: absolute;
-                bottom: 48%;
+                bottom: 52%;
                 left: -43%;
                 animation: hover 3s ease-in-out var(--delay) infinite;
                 --reach: 9px;
@@ -189,7 +187,7 @@
     <body>
         <div id="container">
             <header>
-                <a href="/index"><img class="banner" src="/images/sprites/siteBanner.jpeg"></a>
+                <a href="/index.html"><img class="banner" src="/images/sprites/siteBanner.jpeg"></a>
                 <a id="clap" href="//clap.fc2.com/post/lgplayer13/?url=https%3A%2F%2Flgplayer13.neocities.org%2F&title=LG+Productions+homepage" target="_blank" title="click to clap!"><img src="//clap.fc2.com/images/button/pink/lgplayer13?url=https%3A%2F%2Flgplayer13.neocities.org%2F&amp;lang=en" alt="Web Clap by FC2" style="border:none;" /></a>
             </header>
             <nav>
@@ -218,7 +216,7 @@
                 
                 <article class="article-one">
                     <h2>who is this?</h2>
-                    <p class="lefty">Good morning! I'm <b>LG</b>, a moody guy who makes games.<br><small>pronouns: he/him | 17+</small><br>Welcome to my <abbr title="the space is very much intentional">web site</abbr>, where I ramble and show off.</p>
+                    <p class="lefty">Good morning! I'm <b class="lg">LG</b>, a moody guy who makes games.<br><small>pronouns: he/him | 17+</small><br>Welcome to my <abbr title="the space is very much intentional">web site</abbr>, where I ramble and show off.</p>
                     
                     <div style="padding: 0 10px;">
                         <small>take it! it's <b>yours</b>! (don't hotlink!)</small><br>
@@ -228,7 +226,7 @@
                 <article class="article-one">
                     <h2>quick nav</h2>
                     <div class="links">
-                        <a href="art.html">Art</a><a href="faq.html">FAQ</a><a href="museum.html">Museum</a><a href="links.html">Links</a>
+                        <a href="art.html">Art</a><a href="characters.html">Characters</a><a href="museum.html">Museum</a><a href="links.html">Links</a>
                         <div class="blurb">tip: you should also view <a href="/sitemap.html">this map</a>!</div>
                     </div>
                 </article>
@@ -242,6 +240,7 @@
                 <article id="updates" class="article-one">
                     <h2>changelog</h2>
                     <ul class="scroll">
+                        <li>12/01/26<br>Started Character Gallery, new Archive page, tidied up Links page</li>
                         <li>10/07/26<br>Added tags to blog posts, fixed links, tidied up CSS</li>
                         <li>10/03/26<br>Released version 5.0! It overhauls basically every page ever, while introducing a bunch of new ones.</li>
                         <li><a class="bubble" href="patch-notes.html">See more</a></li>
@@ -259,8 +258,8 @@
                     </div>
                 </article>
 
-                <div id="extras" class="article-half">
-                    <a href="https://lgplayer13.atabook.org/"><img src="/images/sprites/icons/guestbook.png">Sign my guestbook!</a>
+                <div id="extras" class="article-wide">
+                    <a href="https://lgplayer13.atabook.org/"><img src="/images/icons/guestbook.png">Sign my guestbook!</a>
                 </div>
                 
                 <a class="charLink" href="/games.html" style="right: -40%;--width: 192px;"><img src="/images/sprites/justGeorge.svg" title="for a guy with no fingers, he certainly holds it well" alt="george with a familiar remote"><span>Games</span></a>

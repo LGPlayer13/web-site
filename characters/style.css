@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+
+:root {
+    --hue: #198a58;
+    --darkHue: #113624;
+    --bgHue: #f2fffa;
+    --linkHue: #f62e84;
+}
+html {
+    scrollbar-color: var(--hue) var(--bgHue);
+}
+
+body {
+    color: black;
+    margin: 0;
+    text-align: center;
+    font-family: "Varela Round", sans-serif;
+    overflow-x: hidden;
+}
+
+/* CORE ELEMENTS */
+
+#container {
+    position: relative;
+    margin: 0 auto;
+    max-width: 55rem;
+    z-index: 1;
+
+    &::selection {
+        color: white;
+        background: var(--hue);
+    }
+}
+
+main {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+a:not(.off) {color: var(--linkHue);}
+a:hover {text-decoration: none;}
+
+footer {
+    background: var(--bgHue);
+    border: 3px solid var(--darkHue);
+    margin-top: 10px;
+    padding: 1em;
+    
+    & span {margin: 0 8px;}
+    & a {color: black !important;}
+}
+
+
+main > h1, article {
+    border: 3px solid var(--darkHue);
+}
+main > h1 {
+    grid-column: 1 / -1;
+    color: white;
+    position: relative;
+    background: var(--hue);
+    border-top: none;
+    margin: 0;
+    padding: 10px 4em;
+    text-align: center;
+    text-shadow: 3px 3px rgba(19,19,19,0.75);
+
+    & span {
+        color: black;
+        position: absolute;
+        background: var(--bgHue);
+        border: 2px solid var(--darkHue);
+        padding: 5px 1em;
+        bottom: -8px;
+        right: -10px;
+        font-size: large;
+        text-shadow: none;
+        cursor: default;
+    }
+    & span::selection {
+        color: white !important;
+        background: var(--hue) !important;
+    }
+}
+
+/* ARTICLES (grid boxes) */
+
+.article-wide {grid-column: 1 / -1;}
+.article-half {grid-column: span 3;}
+.article-two {grid-column: span 4;}
+.article-one {grid-column: span 2;}
+
+article {
+    display: inline-block;
+    position: relative;
+    background: var(--bgHue);
+    padding: 1em;
+    text-align: left;
+    
+    & a:not(.bubble):hover {
+        color: white;
+        background: var(--hue);
+    }
+}
+
+article {
+    & > h1 {
+        color: white;
+        background: lightslategray;
+        margin: 0;
+        padding: .25em .5em;
+        font-variant: small-caps;
+        text-shadow: 3px 3px darkslategray;
+    }
+
+    & > h2 {
+        color: white;
+        background: var(--hue);
+        margin: 0;
+        padding: 5px 10px;
+        font-size: 21px;
+    }
+    & > h2 span {
+        margin-left: .5em;
+        font-weight: initial;
+        font-size: small;
+    }
+}
+
+article {
+    & p {
+        color: #131313;
+        padding: 0 10px;
+        text-indent: 1.5em;
+    }
+    & p[class^="left"] {text-indent: 0;}
+    & p.leftyy {padding: 0 1.17em;}
+    
+    & .centered-text { /* centered text */
+        text-align: center;
+        text-indent: 0 !important;
+    }
+}
+
+main > h1, main > h3, article > h1, article h2 {
+    &::selection, span::selection {
+        color: black;
+        background: var(--bgHue);
+    }
+}
+
+/* bio (aside) */
+
+aside {
+    float: left;
+    position: relative;
+    margin-top: -3px;
+    margin-right: 12px;
+    width: 30%;
+    height: 90%;
+
+    & img.big {
+        display: block;
+        border: 2px solid var(--darkHue);
+        border-bottom-width: 1px;
+        width: stretch;
+        width: -moz-available;
+        box-shadow: 3px 3px var(--darkHue);
+    }
+    & img.small {
+        position: absolute;
+        border: 2px solid var(--darkHue);
+        width: 32px;
+        top: 0;
+    }
+}
+aside table {
+    background: var(--darkHue);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    box-shadow: 3px 3px var(--darkHue);
+
+    & th, td {padding: .25em .5em;}
+
+    & td:first-child {
+        width: 40%;
+        text-transform: lowercase;
+        font-weight: bold;
+    }
+
+    & tr:nth-child(odd) {background: lightgray;}
+    & tr:nth-child(even) {background: darkgray;}
+}
+
+/* character page */
+
+aside a, dt a {
+    color: black !important;
+    background: none !important;
+}
+
+#quote {
+    display: block;
+    margin: 1em;
+
+    & q {margin-right: .5em;}
+}
+
+/* relationships */
+
+dl {
+    border: 2px solid var(--darkHue);
+    padding-top: 5px;
+    
+    & dt {
+        color: white;
+        position: relative;
+        background: var(--darkHue);
+        padding: 5px;
+        font-size: large;
+        font-weight: bold;
+    }
+    & dt a {color: white !important;}
+
+    & dd {
+        opacity: 0.9;
+        margin-left: 45px;
+        padding: 6px 0;
+    }
+}
+.icon {
+    border-radius: 2px;
+    margin-right: 8px;
+    width: 32px;
+    vertical-align: bottom;
+}
+
+dt::after {
+    opacity: 0.5;
+    position: absolute;
+    right: 3px;
+    font-weight: normal;
+}
+dt.friend::after {
+    content: "☀︎";
+    top: -2px;
+    font-size: 40px;
+}
+dt.partner::after {
+    content: "♥";
+    top: -10px;
+    right: 7px;
+    font-size: xxx-large;
+}
+
+/* misc */
+
+p.lefty {padding: 0 1.17em;}
+p.centered-text {
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+}
+
+small {
+    color: #333;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.decor, .gif {
+    position: absolute;
+    width: auto;
+    filter: drop-shadow(2px 2px rgba(0,0,0,0.6));
+}
+.gif {image-rendering: pixelated;}
+
+.bgimg {display: none;}
+
+@media screen and (max-width: 1280px) {
+    #container:has(nav) header {margin-bottom: 0;}
+    nav {display: flex;}
+
+    .decor, .gif, .charLink, .sparky, #status {
+        display: none;
+    }
+}

@@ -79,7 +79,6 @@ body {
 #blogTitle {
     color: white;
     position: relative;
-    background: url(/images/backgrounds/blogField.png) no-repeat center/cover;
     margin: 0 auto 2em;
     padding: 1px 1em;
     text-shadow: 0 2px 5px black;
@@ -118,6 +117,18 @@ span#tag {
     }
 }
 
+#nextprev {
+    margin: 1em 0;
+    text-align: center;
+    cursor: default;
+
+    & a {
+        color: black !important;
+        background: none !important;
+        margin: 0 .5em;
+    }
+}
+
 /* generic stuffs */
 
 article {
@@ -143,6 +154,12 @@ h3.warning {background: #722f2f;}
 
 #quote {margin: 2em 0 1em;}
 #quote div {padding-right: 2em;text-align: right;}
+
+dt {
+    padding: 0.5em;
+    &:first-of-type {margin-top: 2em;}
+}
+dd {margin: 0.75em 1em 1em;}
 
 hr {
     border: 0;

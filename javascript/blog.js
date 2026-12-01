@@ -32,28 +32,29 @@ let authorLink = "https://lgplayer13.neocities.org/"; // Enter your website, soc
 
 let postsArray = [
 //[ "posts/2026-08-15-Expert-Streamer.html", encodeURI ( "Now That I'm an Expert Streamer" ), 2 ],
+[ "posts/2026-12-01-Bad-Names.html", encodeURI ( "Song lyrics make bad blogpost names" ), 872, "blog, rant" ],
 [ "posts/2026-10-03-Five-Points.html", encodeURI ( "Devlog: Five Points for The G!" ), 1768, "web site, rant" ],
 [ "posts/2026-06-07-Junior-Year.html", encodeURI ( "The Junior Year Review" ), 5457, "summary, venting" ],
 [ "posts/2026-05-04-Blue-Moon.html", encodeURI ( "Blue Moon" ), 2570, "life, school" ],
-[ "posts/2026-04-07-Cant-Remember.html", encodeURI ( "A Dream I Can't Remember" ), 2714, "life, rant" ],
+[ "posts/2026-04-07-Forever-Miss.html", encodeURI ( "Rest in Piss, Forever Miss" ), 2714, "life, rant" ],
 [ "posts/2026-03-01-Wrong-Way.html", encodeURI ( 'Wrong Way' ), 2127, "random, reflection" ],
 [ "posts/2026-02-16-Web-404.html", encodeURI ( 'Web Design 404' ), 1868, "school, rant, coding" ],
 [ "posts/2026-02-02-Stranded-Lullaby.html", encodeURI ( 'Stranded Lullaby' ), 1730, "anxiety, reflection, venting" ],
-[ "posts/2026-01-07-Another-Day.html", encodeURI ( 'Maybe Another Day...' ), 1833, "life, random" ],
+[ "posts/2026-01-07-Beary-Friendsmas.html", encodeURI ( 'A Very Beary Friendsmas' ), 1833, "christmas, random" ],
 [ "posts/2025-12-31-Year-Recap.html", encodeURI ( '2025 Recapped (Idling...)' ), 2170, "recap, projects" ],
 [ "posts/2025-12-06-Be-Thankful.html", encodeURI ( 'To Be Thankful' ), 1675, "anxiety, web site" ],
-[ "posts/2025-11-02-Nothing-Changes.html", encodeURI ( 'Nothing Changes' ), 1735, "social, venting" ],
+[ "posts/2025-11-02-Procratalamacion.html", encodeURI ( 'Procratalamacion / *Random Kid*' ), 1735, "social, venting" ],
 [ "posts/2025-10-04-Break-Tension.html", encodeURI ( 'Break the Tension' ), 2079, "school, social, rant" ],
 [ "posts/2025-09-03-Big-Ideas.html", encodeURI ( 'Big Ideas' ), 2108, "school, projects" ],
-[ "posts/2025-08-01-End-Summer.html", encodeURI ( 'End Of Summer' ), 1779, "random, rant" ],
+[ "posts/2025-08-01-Mother-Knows.html", encodeURI ( 'Let Your Mother Know' ), 1779, "random, rant" ],
 [ "posts/2025-07-03-Two-Weeks.html", encodeURI ( 'Two Weeks' ), 3440, "world trip" ],
 [ "posts/2025-06-02-Sophomore-Year.html", encodeURI ( 'The Sophomore Year Review' ), 3408, "summary, venting" ],
-[ "posts/2025-05-23-LabII-Alpha1.html", encodeURI ( 'Devlog: LABY 2???' ), 1448, "projects, nerd" ],
+[ "posts/2025-05-23-Laby-2.html", encodeURI ( 'Devlog: LABY 2???' ), 1448, "projects, nerd" ],
 [ "posts/2025-05-03-Will-Calls.html", encodeURI ( 'Will Calls' ), 2681, "projects, school, rant" ],
 [ "posts/2025-04-07-Over-Ocean.html", encodeURI ( 'Over the Ocean' ), 2806, "school, social" ],
-[ "posts/2025-03-11-New-Album.html", encodeURI ( 'Fragments of Waves' ), 957, "projects" ],
+[ "posts/2025-03-11-Fragments-Waves.html", encodeURI ( 'Devlog: Fragments of Waves' ), 957, "projects, music" ],
 [ "posts/2025-03-02-Worrywort.html", encodeURI ( 'Worrywort' ), 2612, "social, venting, deep" ],
-[ "posts/2025-02-03-Part-III.html", encodeURI ( 'Part III' ), 1975, "school, social" ],
+[ "posts/2025-02-03-No-Fun.html", encodeURI ( "Having Fun When You're No Fun" ), 1975, "school, social" ],
 [ "posts/2025-01-03-Daydreaming.html", encodeURI ( 'Daydreaming' ), 1719, "holiday, social, venting" ],
 [ "posts/2024-12-31-Year-Recap.html", encodeURI ( '2024 Recapped (Now Presenting)' ), 979, "recap, projects" ],
 [ "posts/2024-12-01-Theatre-Kid.html", encodeURI ( 'The Non-Theatre Theatre Kid' ), 1295, "school, fun" ],
@@ -81,8 +82,10 @@ const postDateFormat = /\d{4}\-\d{2}\-\d{2}\-/;
 
 //Check if you are in posts (if so, the links will have to go up a directory)
 let relativePath = "blog";
-if ( url.includes("posts/") ) {
+if (url.includes("posts/")) {
     relativePath = "..";
+} else if (url.includes("archive")) {
+    relativePath = ".";
 }
 
 //Generate the Header HTML, a series of list items containing links.
@@ -182,11 +185,17 @@ for ( let i = 0; i < postsArray.length; i++ ) {
 postListHTML += "</ul>";
 
 //Generate the Recent Post List HTML, which can be shown on the home page (or wherever you want!)
-let recentPostsCutoff = 1; //Hey YOU! Change this number to set how many recent posts to show before cutting it off with a "more posts" link.
+let recentPostsCutoff;
+if (document.getElementById("updates")) {
+    recentPostsCutoff = 1;
+} else {
+    recentPostsCutoff = 6;
+}
+
 let recentPostListHTML = "<ul>";
 let numberOfRecentPosts = Math.min( recentPostsCutoff, postsArray.length );
 for ( let i = 0; i < numberOfRecentPosts; i++ ) {
-    recentPostListHTML += formatPostLink(i);
+    recentPostListHTML += formatPostLink(i) + "</a></li>";
 }
 /*If you've written more posts than can fit in the Recent Posts List,
   then we'll add a link to the archive so readers can find the rest of
@@ -206,17 +215,17 @@ let prevlink = "";
  a "Next Post" link, right? And vice versa with the oldest 
  post! That's what the following code handles.*/
 if ( postsArray.length < 2 ) {
-    nextprevHTML = '<a class="bubble off">prev</a><a href="/blog.html">blog</a><a class="bubble off">next</a>';
+    nextprevHTML = '<a class="bubble off">previous</a> | <a href="#top">back to top</a> | <a class="bubble off">next</a>';
 } else if ( currentIndex === 0 ) {
     prevlink = postsArray[currentIndex + 1][0];
-    nextprevHTML = '<a href="../'+ prevlink +'">prev</a><a href="/blog.html">blog</a><a class="bubble off">next</a>';
+    nextprevHTML = '<a href="../'+ prevlink +'">previous</a> | <a href="#top">back to top</a> | <a class="bubble off">next</a>';
 } else if ( currentIndex === postsArray.length - 1 ) {
     nextlink = postsArray[currentIndex - 1][0];
-    nextprevHTML = '<a class="bubble off">prev</a><a href="/blog.html">blog</a><a href="../' + nextlink +'">next</a>';
+    nextprevHTML = '<a class="bubble off">previous</a> | <a href="#top">back to top</a> | <a href="../' + nextlink +'">next</a>';
 } else if ( 0 < currentIndex && currentIndex < postsArray.length - 1 ) {
     nextlink = postsArray[currentIndex - 1][0];
     prevlink = postsArray[currentIndex + 1][0];
-    nextprevHTML = '<a href="../'+ prevlink +'">prev</a><a href="/blog.html">blog</a><a href="../' + nextlink +'">next</a>';
+    nextprevHTML = '<a href="../'+ prevlink +'">previous</a> | <a href="#top">back to top</a> | <a href="../' + nextlink +'">next</a>';
 }
 
 //-----------------------------
@@ -228,19 +237,37 @@ if ( postsArray.length < 2 ) {
   one particular blog post where we don't want the footer to appear, 
   we simply don't put a <div id="footer"> on that page.*/
 
-if (document.getElementById("blogInfo")) { document.getElementById("blogInfo").innerHTML += `<span>post #${(postsArray.length - currentIndex)}</span><span>|</span>` + nextprevHTML; }
-if (document.getElementById("postlistdiv")) { document.getElementById("postlistdiv").innerHTML = postListHTML + '<p>This blog is powered by <a href="http://zonelets.net/">Zonelets</a>.<img src="images/sprites/storyteller.png" alt="Pop reading a book, concerned" title="i can only imagine the horrors within those pages"></p>'; }
-if (document.getElementById("recentpostlistdiv")) { document.getElementById("recentpostlistdiv").innerHTML = recentPostListHTML; }
+if (document.getElementById("blogInfo")) { document.getElementById("blogInfo").innerHTML += `<span>post #${(postsArray.length - currentIndex)}</span><span>|</span>` + '<a href="../archive.html">archive</a><a href="/blog.html">blog</a>'; }
+
+if (document.getElementById("nextprev")) {document.getElementById("nextprev").innerHTML += nextprevHTML; }
+
+if (document.getElementById("postlistdiv")) { document.getElementById("postlistdiv").innerHTML = postListHTML; }
+if (document.getElementById("recentpostlistdiv")) {
+    recentposts = document.getElementById("recentpostlistdiv");
+    recentposts.innerHTML = recentPostListHTML;
+    
+    if (recentPostsCutoff == 6) {
+        recentposts.innerHTML += '<img class="inside-decor" src="images/sprites/storyteller.png" alt="Pop reading a book, concerned" title="i can only imagine the horrors within those pages">';
+        recentposts.querySelector("ul").innerHTML += '<li>...and like, approximately ' + (postsArray.length - 6) + ' more';
+    }
+}
 // if (document.getElementById("header")) { document.getElementById("header").innerHTML = headerHTML; }
 if (document.getElementById("postTitle")) { document.getElementById("postTitle").innerHTML = currentPostTitle; }
 if (document.getElementById("postDate")) { document.getElementById("postDate").innerHTML = niceDate + ' | <span id="words" />'; }
 
 //Dynamically set the HTML <title> tag from the postTitle variable we created earlier
 //The <title> tag content is what shows up on browser tabs
+let blogTitle;
+
 if (document.title === "Blog Post") {
     document.title = 'LG Productions • ' + currentPostTitle;
+    blogTitle = document.getElementById("blogTitle");
 
-    if (postsArray[currentIndex][3]) { document.getElementById("blogTitle").innerHTML += `<span id="tag">${postsArray[currentIndex][3]}</span>`; }
+    blogTitle.style.background = `url(../banners/banner-${postsArray[currentIndex][0].slice(6,10)}.png) no-repeat center/cover`;
+
+    if (postsArray[currentIndex][3]) {
+        blogTitle.innerHTML += `<span id="tag">${postsArray[currentIndex][3]}</span>`;
+    }
 /* 
     const navbox = document.getElementById("blogNav");
     const sections = document.getElementById("blogText").querySelectorAll('h2');

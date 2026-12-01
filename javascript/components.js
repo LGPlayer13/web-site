@@ -14,7 +14,7 @@ class Header extends HTMLElement {
 }
 
 customElements.define('header-component', Header);
-const version = "v5.0";
+const version = "v5.0.1";
 
 // footer
 class Footer extends HTMLElement {

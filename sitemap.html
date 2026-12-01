@@ -21,11 +21,11 @@
                 position: absolute;
                 background: var(--bgHue);
                 border: 2px solid var(--hue);
-                border-radius: 8px 0 0 0;
-                border-style: solid none none solid;
+                border-radius: 8px;
                 padding: 5px;
-                bottom: 0;
-                right: 0;
+                bottom: -10px;
+                right: -10px;
+                box-shadow: 3px 3px var(--darkHue);
             }
         </style>
     </head>
@@ -37,7 +37,7 @@
                 <h1>Site Map</h1>
                 
                 <article class="article-wide">
-                    <h2>the map to map all maps</h2>
+                    <h2>we're going off the map</h2>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About</a></li>
@@ -53,12 +53,22 @@
                         </ul>
                         <li><a href="blog.html">Blog</a></li>
                         <ul>
+                            <li><a href="blog/archive.html">Archive</a></li>
                             <li><a href="blog/100webmaster.html">100 Questions for Webmasters</a></li>
                             <li><a href="blog/old-blog.html">Old Blog</a></li>
                             <li><a href="blog/old-backlog.html">Old Backlog</a></li>
                             <li><a href="blog/old-devlog.html">Old Devlog</a></li>
                         </ul>
-                        <li><a class="off">Characters</a> (coming soon!)</li>
+                        <li><a href="characters.html">Characters</a></li>
+                        <details class="chars">
+                            <summary>Show character list</summary>
+                            <ul>
+                                <li><a href="characters/george.html">George</a></li>
+                                <li><a href="characters/cory.html">Cory</a></li>
+                                <li><a href="characters/sparky.html">Sparky</a></li>
+                                <li><a href="characters/greg.html">Greg</a></li>
+                            </ul>
+                        </details>
                         <li><a href="games.html">Games</a></li>
                         <ul>
                             <li><a href="games/george-1.5.html">George 1.5 (devlog)</a></li>

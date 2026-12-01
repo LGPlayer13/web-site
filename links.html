@@ -44,6 +44,34 @@
                 filter:brightness(1.5) saturate(0.75);
             }
 
+            .links a {
+                & img {
+                    margin: -10px 8px -10px 0;
+                    width: 32px;
+                }
+                &:hover img {filter: invert(1);}
+            }
+
+            table {
+                margin: 1em;
+                width: calc(100% - 2em);
+
+                & td {
+                    color: white;
+                    background: var(--darkHue);
+                    padding: 8px;
+                }
+                & td:first-child {width: 35%;}
+
+                & td a {
+                    color: white !important;
+                    background: none !important;
+                    font-weight: bold;
+                }
+            }
+
+            /* misc. */
+
             .lefty small {font-style: italic;}
 
             .goHome {--bg: #e3a4b3;}
@@ -72,6 +100,7 @@
                         <a href="https://hyphen-lost.neocities.org/" target="_blank"><img src="/images/buttons/notaplant.gif" title="hyphen was here. he is not here now" loading="lazy"></a>
                         <a href="https://rylieeric.neocities.org/" target="_blank"><img src="/images/buttons/rylieBOXED.gif" title="not a furry, don't ask." loading="lazy"></a>
                         <a href="https://fractyl.neocities.org/" target="_blank"><img src="/images/buttons/fractylbutton.gif" title="hosted by this apparently 'really cool, smart, and especially handsome person'" loading="lazy"></a>
+                        <a href="https://wongmy.neocities.org/" target="_blank"><img src="/images/buttons/WONGMYSun.gif" title="wongmy SONion crying face emoji (x2)" loading="lazy"></a>
                     </div>
 
                     <h3>other cool sites</h3>
@@ -92,50 +121,84 @@
                         <a href="https://alicesdumbstuff.neocities.org/" target="_blank"><img src="/images/buttons/alicesalcove.gif" title="i'll make an exception for the autoplaying music" loading="lazy"></a>
                         <a href="https://kalechips.net/" target="_blank"><img src="/images/buttons/kalechipsbutton.png" title="the hell is a pizza stone" loading="lazy"></a>
                         <a href="https://isobelsweb.com/" target="_blank"><img src="/images/buttons/isobelsweb-button2.gif" title="fire music, but i NEED the album" loading="lazy"></a>
-                        <a href="https://nomnomnami.com/" target="_blank"><img src="/images/buttons/nami_button.gif" title="haven't played the games, but the site is epic" loading="lazy"></a>
+                        <a href="https://nomnomnami.com/" target="_blank"><img src="/images/buttons/nami_button.gif" title="definitely won't start writing yuri because of this" loading="lazy"></a>
                         <a href="https://melankorin.net" target="_blank"><img src="https://melankorin.net/assets/img/buttons/button-1.gif" title="and that's TWO grizzly bear references" loading="lazy"></a>
-                        <br><small>(hover for some extremely witty text)</small>
+                        <a href="https://sweet-pea.neocities.org/" target="_blank"><img src="images/buttons/swp-button1.gif" title="there can never be enough fruity aero (unless you're me)" loading="lazy"></a>
+                        <br><small>(hover for some very witty text)</small>
                     </div>
                 </article>
                 
                 <article class="article-one">
                     <h2>socials</h2>
                     <div class="links">
-                        <a href="https://www.youtube.com/@LGPlayer13" target="_blank">Youtube</a>
-                        <a href="https://lgplayer13.itch.io/" target="_blank">itch.io</a>
-                        <a href="https://www.albumoftheyear.org/user/lgplayer13/" target="_blank">AOTY</a>
-                        <a href="https://www.last.fm/user/LGPlayer13" target="_blank">Last.fm</a>
+                        <a href="https://www.youtube.com/@LGPlayer13" target="_blank"><img src="images/icons/svgs/youtube.svg">Youtube</a>
+                        <a href="https://lgplayer13.itch.io/" target="_blank"><img src="images/icons/svgs/itch-io.svg">itch.io</a>
+                        <a href="https://www.albumoftheyear.org/user/lgplayer13/" target="_blank"><img src="images/icons/svgs/albumoftheyear-light.svg">AOTY</a>
+                        <a href="https://www.last.fm/user/LGPlayer13" target="_blank"><img src="images/icons/svgs/last-fm.svg">Last.fm</a>
                     </div>
 
-                    <p class="lefty">I also have a <a href="https://bsky.app/profile/lgplayer13.bsky.social" target="_blank">bluesky</a> that I never use anymore.<br><small>the hype was fake all along</small></p>
+                    <p class="lefty">I also have a <a href="https://bsky.app/profile/lgplayer13.bsky.social" target="_blank">bluesky</a> that I poke at every now and then.</p>
 
                     <h2>webrings</h2>
-                    <p>none, as of now.</p>
+                    <p class="lefty">none, as of now.</p>
                 </article>
 
-                <article class="article-half">
+                <article class="article-wide">
                     <h2>tools & resources</h2>
-                    <ul>
-                        <li><a href="https://vscodium.com/" target="_blank">VSCodium</a> - alternative to VSCode without the telemetry.</li>
-                        <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a> - great beginner's guide to all things web dev.</li>
-                        <li><a href="https://ezgif.com/maker" target="_blank">Ezgif</a> - a fun site i use to make some even more fun graphics</li>
-                        <li><a href="https://exifremover.com/" target="_blank">Exif Remover</a> - tool for removing image metadata you probably shouldn't have lying around</li>
-                        <br>
-                        <li><a href="https://zonelets.net/" target="_blank">Zonelets</a> - a neat blogging engine</li>
-                        <li><a href="https://atabook.org/" target="_blank">Atabook</a> - a neat guestbook service</li>
-                    </ul>
-                </article>
+                    <table>
+                        <tr>
+                            <td><a href="https://vscodium.com/" target="_blank">VSCodium</a></td>
+                            <td>alternative to VSCode without the telemetry</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></td>
+                            <td>great beginner's guide to all things web dev</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://ezgif.com/maker" target="_blank">Ezgif</a></td>
+                            <td>a fun site i use to make even more fun graphics</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://exifremover.com/" target="_blank">Exif Remover</a></td>
+                            <td>tool for removing image metadata you probably shouldn't have lying around</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://zonelets.net/" target="_blank">Zonelets</a></td>
+                            <td>a neat blogging service</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://atabook.org/" target="_blank">Atabook</a></td>
+                            <td>a neat guestbook service</td>
+                        </tr>
+                    </table>
 
-                <article class="article-half">
-                    <h2>the graphics</h2>
-                    <ul>
-                        <li><a href="https://www.gimp.org/" target="_blank">GIMP</a> - this is what i use for basically everything image-related.</li>
-                        <li><a href="https://turbowarp.org/" target="_blank">Turbowarp</a> - yes, i make art in Scratch. isn't my life sad?</li>
-                        <li><a href="https://www.aseprite.org/" target="_blank">Aseprite</a> - excellent pixel art tool that allows for animations, gradients, and more!</li>
-                        <li><a href="https://inkscape.org/" target="_blank">Inkscape</a> - the vector editor i should probably be using.</li>
-                        <br>
-                        <li><a href="https://www.vecteezy.com/" target="_blank">Vecteezy</a> - okay so this one is actually kinda bad, but it is <em>generally reliable</em> for transparent PNGs. just make sure to filter out the AI slop.</li>
-                    </ul>
+                    <h2>the graphics.</h2>
+                    <table>
+                        <tr>
+                            <td><a href="https://www.gimp.org/" target="_blank">GIMP</a></td>
+                            <td>what i use for basically everything image-related</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://turbowarp.org/" target="_blank">Turbowarp</a></td>
+                            <td>yes, i make art in Scratch. isn't my life sad?</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://www.aseprite.org/" target="_blank">Aseprite</a></td>
+                            <td>excellent pixel art tool that allows for animations, gradients, and more</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://inkscape.org/" target="_blank">Inkscape</a></td>
+                            <td>the vector editor i should probably be using</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://www.svgrepo.com/" target="_blank">SVG Repo</a></td>
+                            <td>where i got those brand icons in the "socials" section</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://www.vecteezy.com/" target="_blank">Vecteezy</a></td>
+                            <td>okay so this one is actually kinda bad, but it is <em>generally reliable</em> for transparent PNGs. just make sure to filter out the AI slop</td>
+                        </tr>
+                    </table>
                 </article>
             </main>
 

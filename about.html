@@ -29,7 +29,7 @@
                 & img {
                     display: block;
                     border: 2px ridge var(--darkHue);
-                    border-radius: 8px;
+                    border-radius: 5px;
                     margin: 0.45em;
                     width: stretch;
                     width: -moz-available;
@@ -67,13 +67,18 @@
                 }
             }
 
-            .quote {
+            #quote {
                 color: white;
                 font-size: 20px;
                 text-align: center;
                 text-shadow: 0 0 10px black;
                 animation: hover 3s ease-in-out infinite;
                 --reach: 7px;
+
+                & span {
+                    display: block;
+                    margin-top: 8px;
+                }
             }
             .photoblurb {
                 opacity: 0;
@@ -178,6 +183,15 @@
                 margin-top: 1px;
                 height: 31px;
             }
+            .blinkies {
+                height: 20px;
+                & img {
+                    width: 150px;
+                    height: 20px;
+                    object-fit: cover;
+                }
+            }
+
             .gif {width: 120px;}
             
             .flex {
@@ -225,7 +239,7 @@
                 
                 <article class="article-two">
                     <h2>a blurb about me</h2>
-                    <p>Good morning! I'm <b>LG</b> <small>(he/him)</small>, the owner of this here web site. I've been on the web since I was far too young, and I'm still going strong today. My whole schtick is making <a href="games.html">dinky games</a> on Scratch and IGM, though I've been dabbling in video-making as of late.</p>
+                    <p>Good morning! I'm <b class="lg">LG</b> <small>(he/him)</small>, the owner of this here web site. I've been on the web since I was far too young, and I'm still going strong today. My whole schtick is making <a href="games.html">dinky games</a> on Scratch and IGM, though I've been dabbling in video-making as of late.</p>
                     <p>I uh, don't really do much besides that. In my spare time, you'll usually find me browsing Youtube or dozing off. It's fun!</p>
                     <p>Anyhoo, I hope you like my site. Web dev is pretty cool.</p>
 
@@ -239,8 +253,8 @@
                 <div class="article-two buttons">
                     <img src="/images/buttons/1linux2.gif">
                     <img src="/images/buttons/1neo1.gif">
-                    <img src="/images/buttons/2childlibrary.gif">
                     <img src="/images/buttons/a102.jpg">
+                    <img src="/images/buttons/dogBopBTA.gif">
                     <a href="timeline.html"><img src="/images/buttons/3folder1.png" title="what secrets lie ahead?"></a>
                 </div>
 
@@ -273,6 +287,24 @@
                     <p>I think you reading this already gives you more information about me than most people would ever know. I'm a very reserved person, and I have a bad habit of avoiding all kinds of social interaction. ...I should probably start thinking about that.</p>
                 </article>
 
+                <article class="article-wide blinkies">
+                    <marquee>
+                        <img src="images/buttons/blinkies/0068-mainframe.gif">
+                        <img src="images/buttons/blinkies/0221-cd.gif">
+                        <img src="images/buttons/blinkies/0224-raincloud.gif">
+                        <img src="images/buttons/blinkies/3ds.gif">
+                        <img src="images/buttons/blinkies/bark.gif">
+                        <img src="images/buttons/blinkies/elephantlove.gif">
+                        <img src="images/buttons/blinkies/forumlurker.gif">
+                        <img src="images/buttons/blinkies/loading.gif">
+                        <img src="images/buttons/blinkies/musics.gif">
+                        <img src="images/buttons/blinkies/night.gif">
+                        <img src="images/buttons/blinkies/sleep.gif">
+                        <img src="images/buttons/blinkies/thisuseristimeblind.gif">
+                        <img src="images/buttons/blinkies/winter.gif">
+                    </marquee>
+                </article>
+
                 <article class="article-half">
                     <h2>useless, yet fun facts</h2>
                     <ul>
@@ -286,7 +318,7 @@
                     </ul>
                 </article>
                 <article class="article-half background" style="--bg: url(/images/backgrounds/lizardGang.png);">
-                    <span class="quote">“Is it really wrong to like ketchup, while also not liking tomatoes?”<br>-LG</span>
+                    <span id="quote"></span>
                     <span class="photoblurb">If you like what you see, check out the <a href="museum/photography.html">photography</a> page!</span>
                 </article>
 
@@ -294,5 +326,12 @@
             
             <footer-component></footer-component>
         </div>
+        <script>
+            const quotes = [
+                "Is it really wrong to like ketchup, while not liking tomatoes?",
+                "Theater mode is the objectively better viewing method.",
+            ]
+            document.getElementById("quote").innerHTML = `“${quotes[Math.floor(Math.random()*quotes.length)]}”<span>-LG</span>`;
+        </script>
     </body>
 </html>

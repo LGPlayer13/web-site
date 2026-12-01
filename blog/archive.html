@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <title>LG Productions • Archive</title>
+        <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style.css" type="text/css" media="all">
+        <script src="/javascript/components.js" type="text/javascript" defer></script>
+        <script src="/javascript/blog.js" type="text/javascript" defer></script>
+        <style>
+            body {text-align: center;}
+
+            h1 {
+                margin-bottom: 2px;
+                font-size: 36px;
+            }
+            h2:first-of-type {
+                margin: 2px 0 1em;
+                font-size: 20px;
+            }
+            h1, h2 {font-family: "Fuzzy Bubbles", sans-serif;}            
+            
+            .list {
+                background: rgba(0,0,0,0.1);
+                border: 2px solid var(--hue);
+                margin: 1em 2em;
+                padding: 1em 2em;
+                text-align: left;
+                overflow: auto;
+
+                & ul {
+                    margin: 0;
+                    padding: 0;
+                    line-height: 2em;
+                    list-style-type: none;
+                }
+
+                & p {margin-bottom: 10px;}
+                
+                & a {
+                    color: black !important;
+                    background: none !important;
+                }
+            }
+            
+            li {
+                & time {
+                    background: rgba(255,255,255,0.75);
+                    border-radius: 4px;
+                    padding: 2px 5px;
+                }
+                & span {
+                    color: dimgray;
+                    margin: 0 8px;
+                    font-size: 18px;
+                    pointer-events: none;
+                }
+                & span:nth-of-type(2) {font-size: smaller;}
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <a id="headBack" href="/index.html">Head home?</a>
+            
+            <h1>Archive</h1>
+            <h2>back to <a href="/blog.html">blog home</a></h2>
+            
+            <p>Every post ever written! You can also find some extra posts at the bottom.<br>This blog is powered by <a href="http://zonelets.net/">Zonelets</a>.</p>
+
+            <p id="postlistdiv" class="list"></p>
+
+            <h2>extra posts</h2>
+            <div class="list"> <!-- why does 'p' break this??? -->
+                <ul>
+                    <li><time>2026-10-22</time><span>»</span><a href="goofyquestions.html">Goofy-ass Questionnaire</a></li>
+                    <li><time>2026-09-05</time><span>»</span><a href="100webmaster.html">100 Questions for Webmasters</a></li>
+                </ul>
+            </div>
+        
+            <footer-component></footer-component>
+        </div>
+    </body>
+</html>

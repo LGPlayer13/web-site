@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <title>LG Productions • Characters</title>
+        <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="characters/style.css" type="text/css" media="all">
+        <script src="/javascript/components.js" type="text/javascript" defer></script>
+        <style>
+            body {
+                background: url(/characters/images/characterGalleryBG.png) repeat;
+                animation: charScroll 15s linear infinite;
+            }
+            @keyframes charScroll {
+                100% {background-position-x: 512px;}
+            }
+
+            .info {
+                display: flex;
+                text-align: center;
+
+                & p {
+                    padding: 0 3em;
+                    text-indent: 0;
+                }
+            }
+
+            img.decor {
+                right: -70px;
+                top: 60px;
+            }
+
+            /* the actyual gallery
+            this CSS is probably hard to look at */
+
+            .gallery {
+                display: grid;
+                margin: 1em 0;
+                grid-template-columns: repeat(6, 1fr);
+                gap: .5em;
+            }
+
+            section {
+                background: gainsboro;
+                border: 2px solid var(--darkHue);
+                border-radius: 6px;
+
+                & h3 {
+                    color: var(--bgHue);
+                    background: var(--darkHue);
+                    border-bottom: 2px solid var(--darkHue);
+                    margin: 0;
+                    padding: 3px .5em;
+                }
+                & h3::selection {
+                    color: black;
+                    background: var(--bgHue);
+                }
+            }
+            section ul {
+                display: flex;
+                padding: 0 1em;
+                list-style-type: none;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: .5em;
+
+                &:has(.row) {
+                    flex-direction: column;
+                    gap: .25em;
+                }
+
+                & li {
+                    flex: 1;
+                    padding: 0;
+                }
+                & li.li-wide {width: 100%;}
+
+                & a {
+                    display: block;
+                    color: black !important;
+                    background: var(--bgHue) !important;
+                    border: 2px solid var(--hue);
+                    border-radius: 6px;
+                    font-size: large;
+                    text-decoration: none;
+                    transition: letter-spacing 0.25s ease;
+                }
+                & a[href]:hover {
+                    color: var(--bgHue) !important;
+                    background: var(--hue) !important;
+                    letter-spacing: 1.5px;
+                }
+            }
+
+            section a:not([class]) {
+                padding-bottom: 5px;
+                width: stretch;
+                width: -moz-available;
+                text-align: center;
+                overflow: hidden;
+
+                & img {
+                    border-bottom: 2px solid var(--hue);
+                    width: 100%;
+                }
+            }
+            section a.row {
+                padding: 3px .4em;
+                text-align: left;
+
+                &:not([href]) {border-color: transparent;}
+
+                & img {
+                    background-color: var(--darkHue);
+                    border: 1px solid var(--darkHue);
+                    border-radius: 4px;
+                    margin-right: .5em;
+                    width: 32px;
+                    vertical-align: middle;
+                }
+            }
+
+            #george-series {
+                --hue: #c85e06;
+                --darkHue: #553d00;
+            }
+            #sids-adventure {
+                --hue: #8234ff;
+                --darkHue: #3f1a7b;
+            }
+            #return-to-mine {
+                --hue: brown;
+                --darkHue: #461614;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <main>
+                <h1>Character Gallery<span><a href="/index.html">Go home?</a></span></h1>
+                
+                <article class="article-wide">
+                    <h2>top-tier character design</h2>
+                    <div class="info">
+                        <div>
+                            <p>Like any amateur game designer, I've made a crap-ton of OCs (original characters) that I've barely put any real thought into. The result? Well, a bunch of shapes with two dots for eyes.</p>
+                            <p>Most of these characters either haven't been developed in years, or I haven't even gotten around to <i>designing</i> them yet. Because of this, the character gallery is in a pretty barren state at the moment. I'll get around to writing the George Series lore on a proper document, just not right now.</p>
+                            <p>As of right now, pretty much all of my characters are due for major rewrites. The George Series especially has been in limbo since 2022. While it may take a while for real "lore" to be written, please enjoy the few tidbits I've given here.</p>
+                        </div>
+                    </div>
+
+                    <img class="decor" src="/characters/images/shapeGang.png" alt="george, cory, and sparky stacked upon each other" title="no need to fear, the Shape Gang is on a distant island!">
+
+                    <h2>the lore goes deep, i tell you<span>last updated: 12/01/26</span></h2>
+
+                    <p class="centered-text">Characters are sorted by <b>series</b>. Big box, big character (sorry Sid).<br><b>Not everyone has an entry!</b> If your favorite character doesn't, I haven't fleshed them out yet.</p>
+                    
+                    <div class="gallery">
+                        <section id="george-series" class="article-wide">
+                            <h3>George Series</h3>
+                            <ul>
+                                <li><a href="characters/george.html"><img src="/characters/images/george/big.png">George</a></li>
+                                <li><a href="characters/cory.html"><img src="/characters/images/cory/big.png">Cory</a></li>
+                                <li><a href="characters/sparky.html"><img src="/characters/images/sparky/big.png">Sparky</a></li>
+                                <li><a href="characters/greg.html"><img src="/characters/images/greg/big.png">Greg</a></li>
+                            </ul>
+                        </section>
+
+                        <section id="sids-adventure" class="article-half">
+                            <h3>Sid's Adventure</h3>
+                            <ul>
+                                <li><a class="row"><img src="/characters/images/unknown.png">Sid</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">Popp'a</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">Max</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">Robert</a></li>
+                            </ul>
+                        </section>
+                        <section id="return-to-mine" class="article-half">
+                            <h3>Return to Mine!</h3>
+                            <ul>
+                                <li><a class="row"><img src="/characters/images/unknown.png">Zinc</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">???</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">???</a></li>
+                                <li><a class="row"><img src="/characters/images/unknown.png">???</a></li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <p class="lefty"><a href="#top">Back to top</a></p>
+                </article>
+            </main>
+            
+            <footer-component id="bottom"></footer-component>
+        </div>
+    </body>
+</html>
