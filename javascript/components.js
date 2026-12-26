@@ -7,14 +7,14 @@ class Header extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
             <header>
-                <a href="/index.html"><img class="banner" src="/images/sprites/siteBanner.jpeg" alt="homepage"></a>
+                <a href="/main.html"><img class="banner" src="/images/sprites/banner-cloudy.png" alt="site banner"></a>
             </header>
         `;
     }
 }
 
 customElements.define('header-component', Header);
-const version = "v5.0.1";
+const version = "v5.1";
 
 // footer
 class Footer extends HTMLElement {
@@ -27,16 +27,6 @@ class Footer extends HTMLElement {
             <footer>
                 <span>LG Productions • ${version}</span><span><a href="/sitemap.html">site map</a></span><span><a href="https://neocities.org/site/lgplayer13" target="_blank">neocities</a></span><span><a href="https://discord.gg/v7NaVBTwnD" target="_blank">discord</a></span>
             </footer>
-
-            <img class="bgimg" style="animation-delay:0.78s" src="/images/backgrounds/shapes/georgeshape.png">
-            <img class="bgimg" style="animation-delay:1.43s" src="/images/backgrounds/shapes/coryshape.png">
-            <img class="bgimg" style="animation-delay:3.29s" src="/images/backgrounds/shapes/sparkyshape.png">
-            <img class="bgimg" style="animation-delay:4.51s" src="/images/backgrounds/shapes/sidshape.png">
-            <img class="bgimg" style="animation-delay:5.34s" src="/images/backgrounds/shapes/popshape.png">
-            <img class="bgimg" style="animation-delay:5.89s" src="/images/backgrounds/shapes/maxshape.png">
-            <img class="bgimg" style="animation-delay:6.67s" src="/images/backgrounds/shapes/aubreyshape.png">
-            <img class="bgimg" style="animation-delay:7.45s" src="/images/backgrounds/shapes/robertshape.png">
-            <img class="bgimg" style="animation-delay:8.21s" src="/images/backgrounds/shapes/karloffshape.png">
         `;
     }
 }

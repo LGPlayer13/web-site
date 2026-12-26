@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap'); /* MAIN FONT */
+@import url('https://fonts.googleapis.com/css2?family=Varela&display=swap'); /* MAIN FONT */
 @import url('https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&display=swap'); /* BLOG FONT */
 
 :root {
-    --hue: #4a5241;
+    --hue: #566447;
     --darkHue: #1a1c16;
     --bgHue: #e9e9df;
 }
@@ -20,7 +20,7 @@ body {
     background: var(--bgHue);
     margin: 0;
     text-align: left;
-    font-family: "Varela Round", sans-serif;
+    font-family: "Varela", sans-serif;
     overflow-x: hidden;
 }
 
@@ -31,7 +31,7 @@ body {
     max-width: 50rem;
     z-index: 1;
     
-    & a {color: #f62e84;}
+    & a {color: var(--hue);}
     & a:not(.off):hover {
         color: white;
         background: var(--hue);
@@ -48,21 +48,19 @@ body {
     display: inline-block;
     position: fixed;
     background: var(--bgHue);
-    border: 2px solid var(--hue);
-    border-radius: 20px;
-    padding: 4px 30px;
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 4px 1.5em;
     width: fit-content;
     top: 10px;
     left: 10px;
-    font-size: 18px;
+    font-size: large;
     font-weight: bold;
-    text-decoration: none !important;
     transition: box-shadow 0.25s ease, transform 0.25s ease;
-    box-shadow: 2px 2px var(--darkHue);
-    z-index: 1;
-    
+    box-shadow: 0 2px black;
+
     &:hover {
-        transform: translate(2px, 2px);
+        transform: translateY(2px);
         box-shadow: none;
     }
 }
@@ -73,7 +71,10 @@ body {
     margin-bottom: 2px;
     text-align: right;
     
-    & > span, a {display: inline-block;margin: 0 3px;}
+    & > span, a {
+        display: inline-block;
+        margin: 0 3px;
+    }
 }
 
 #blogTitle {
@@ -86,17 +87,16 @@ body {
     
     & #postTitle {
         margin-bottom: 2px;
-        font-size: 36px;
         letter-spacing: -0.8px;
     }
-    & #postDate {margin-top: 2px;font-size: 20px;}
+    & #postDate {margin-top: 2px;}
 }
 #postTitle span {
     font-weight: initial;
     font-size: 22px;
 }
 
-#postTitle, #postDate, #quote {
+#postTitle, #quote {
     font-family: "Fuzzy Bubbles", sans-serif;
 }
 
@@ -104,7 +104,6 @@ span#tag {
     position: absolute;
     backdrop-filter: blur(3px);
     border: 1px solid var(--bgHue);
-    border-radius: 1px;
     padding: 5px 1em;
     bottom: 5px;
     right: 5px;
@@ -159,7 +158,7 @@ dt {
     padding: 0.5em;
     &:first-of-type {margin-top: 2em;}
 }
-dd {margin: 0.75em 1em 1em;}
+dd {margin: 1em;}
 
 hr {
     border: 0;
@@ -179,8 +178,6 @@ small {color: #333;} /* `small` is used for blurbs in posts */
     margin-left: 10px;
     font-size: 16px;
 }
-
-.bgimg {display: none;}
 
 footer {
     color: black;

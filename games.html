@@ -5,19 +5,16 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <script src="/javascript/linkList.js" type="text/javascript" defer></script>
         <style>
             :root {
-                --bgGradient1: rgba(208, 169, 68, 0.87);
-                --bgGradient2: rgba(128, 62, 6, 0.87);
-                
-                --hue: #895d04;
+                --hue: #968807;
                 --hue2: #ffce51;
-                --darkHue: #362c11;
-                --bgHue: #f9e9db;
+                --bgHue: #f5f5f5;
             }
+            body {--bgImg: url(/images/backgrounds/breadsboard.png);}
 
             div.icons {
                 background: url(games/images/aBunchOfPixels.png);
@@ -45,12 +42,14 @@
                 text-decoration: none !important;
                 overflow: hidden;
                 
+                & h2 {border-bottom: 2px solid black;}
                 & img {
                     float: left;
-                    border-radius: 8px;
+                    border-radius: 4px;
                     border: 2px solid var(--hue);
-                    margin: 0 .5em;
+                    margin: 0 .5em 10px;
                     width: 96px;
+                    box-shadow: 0 2px black;
                 }
 
                 & .desc {margin-top: .5em;}
@@ -69,16 +68,17 @@
             .expand {
                 position: absolute;
                 background: var(--bgHue);
-                border: 2px solid var(--darkHue);
+                border: 1px solid black;
                 border-top: none;
                 border-radius: 0 0 8px 8px;
                 padding: 0;
                 width: 30px;
-                top: -25%;
+                top: -45px;
                 right: 18px;
                 font-size: 35px;
                 text-align: center;
                 transition: top 0.25s ease;
+                box-shadow: 0 1px black;
 
                 &:hover {
                     color: white;
@@ -93,7 +93,7 @@
                 background: var(--bgHue);
                 border-bottom: 2px solid var(--hue);
                 width: 100%;
-                height: calc(100% - 60px);
+                height: calc(100% - 52px);
                 top: -80%;
                 left: 0;
                 transition: top 0.5s ease;
@@ -115,7 +115,7 @@
             <header-component></header-component>
 
             <main>
-                <h1>Games</h1>
+                <h1>Games<img src="images/icons/h1-games.png"></h1>
 
                 <img class="gif" style="top: 3cm;right: -19%;" src="/images/gifs/georgeSeries.gif" alt="george series shapes">
                 
@@ -162,7 +162,7 @@
                         <summary>Unreleased</summary>
                         <ul>
                             <li>Return to Mine!</li>
-                            <li><a href="#george-1.5">George 1.5</a></li>
+                            <li><a href="#george-2">George 2</a></li>
                             <li>You're Dating A Cucumber!</li>
                             <li>Fire Forge</li>
                         </ul>
@@ -189,20 +189,20 @@
                     </section>
                 </article>
 
-                <article id="george-1.5" class="article-two game">
-                    <img src="games/images/icons/george-1.5.png">
-                    <h2>George 1.5<span>Scratch</span></h2>
+                <article id="george-2" class="article-two game">
+                    <img src="games/images/icons/george-2.png">
+                    <h2>George: Hidden Depths<span>Scratch</span></h2>
                     <p class="desc"><b>Work in progress</b><br>Explore the forgotten parts of the archipelago as George journeys through the horrifying secrets of his past.</p>
 
                     <div class="flexlinks">
-                        <a href="games/george-1.5.html">Read the devlog!</a>
+                        <a href="games/george-2.html">Read the devlog!</a>
                         <a href="https://hyphen-lost.bandcamp.com/album/george-15-hidden-depths-original-beta-soundtrack">OST (beta)</a>
                     </div>
 
                     <section>
                         <h3>More about the game</h3>
                         <p>Months after the original George 1 was released, work on George 2 began. Inspired by a multitude of other Scratch platformers, it was slated to release mid-late 2022. However, those plans eventually fell through.</p>
-                        <p>After going through four engines in total, I decided to scrap George 2 and start a new "in-between" chapter of the series.</p>
+                        <p>After going through five engines in total (as well as renaming the game at one point), George 2 has finaly achieved a final name and storyline.</p>
                         <p>Its story is much more fleshed out and well-written than its predecessor's, and the gameplay is smoother and more stable.</p>
                     </section>
                 </article>
@@ -294,7 +294,7 @@
                 </article>
 
                 <article id="bottom" class="article-two">
-                    <div style="padding: 5px 1em;">Congration! You've reached the bottom of the page!<br>Now you can <a href="#top">jump back up</a>.</div>
+                    <p class="lefty">Congration! You've reached the bottom of the page!<br>Now you can <a href="#top">jump back up</a>.</p>
                 </article>
 
                 <div id="extras" class="article-wide">

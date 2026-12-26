@@ -9,21 +9,18 @@
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <script src="/javascript/blog.js" type="text/javascript" defer></script>
         <style>
-            body {text-align: center;}
+            #container {
+                text-align: center;
+                & > h1, > h2, > h3 {font-family: "Fuzzy Bubbles", sans-serif;}  
+            }
 
-            h1 {
-                margin-bottom: 2px;
-                font-size: 36px;
-            }
-            h2:first-of-type {
-                margin: 2px 0 1em;
-                font-size: 20px;
-            }
-            h1, h2 {font-family: "Fuzzy Bubbles", sans-serif;}            
+            h1 {margin-bottom: 2px;}
+            h3 {margin: 0 0 1em;}
             
             .list {
                 background: rgba(0,0,0,0.1);
-                border: 2px solid var(--hue);
+                border: 1px solid var(--hue);
+                border-radius: 4px;
                 margin: 1em 2em;
                 padding: 1em 2em;
                 text-align: left;
@@ -62,10 +59,10 @@
     </head>
     <body>
         <div id="container">
-            <a id="headBack" href="/index.html">Head home?</a>
+            <a id="headBack" href="/main.html">Head home?</a>
             
             <h1>Archive</h1>
-            <h2>back to <a href="/blog.html">blog home</a></h2>
+            <h3>back to <a href="/blog.html">blog home</a></h3>
             
             <p>Every post ever written! You can also find some extra posts at the bottom.<br>This blog is powered by <a href="http://zonelets.net/">Zonelets</a>.</p>
 

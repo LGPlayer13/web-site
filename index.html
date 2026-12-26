@@ -1,292 +1,77 @@
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
-        <title>LG Productions • Home</title>
+        <title>LG Productions</title>
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="description" content="making games (sometimes) since 2019">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <script src="/javascript/blog.js" type="text/javascript" defer></script>
         <style>
-            #clap {
-                position: absolute;
-                bottom: 7px;
-                left: 7px;
-                
-                & img {filter: drop-shadow(2px 2px var(--darkHue));}
-            }
-            #clap:hover {filter: brightness(1.25) saturate(0.75);}
-
-            article > ul {
-                margin: 1em 0;
-                padding: 0;
-                list-style-position: inside;
-            }
-            article > ul li {
-                padding: 0 10px;
-                list-style-type: disc;
-
-                &::first-line {
-                    font-size: large;
-                    font-weight: bold;
-                }
+            body {
+                display: grid;
+                background: linear-gradient(rgba(0,0,0,0.8)), url("images/backgrounds/darkPatterns.png");
+                height: 100vh;
+                align-items: center;
+                image-rendering: pixelated;
+                animation: darkPatterns 35s linear infinite;
+                overflow: hidden;
             }
 
-            .lefty small {
-                display: inline-flex;
-                margin: 0 0 10px;
+            @keyframes darkPatterns {
+                0% {background-position-x: 0px;}
+                100% {background-position-x: 512px;}
             }
 
-            #updates ul {
-                padding: calc(1em - 10px) 0;
-                --max: 176px;
+            #container {
+                display: flex;
+                margin: auto;
+                width: 65%;
+                max-width: none;
+                justify-content: center;
+                align-items: center;
+            }
 
-                & li {margin: 10px 0;}
-                & li:last-child {
-                    margin-bottom: 0;
-                    list-style-type: none;
-                }
-                & .bubble {margin: 10px 0;}
-            }
-            
-            /* announcement */
-            
-            #announce {
-                & div {position: relative;}
-                & h3 {margin: 8px 0 0;padding: 0 10px;}
-                & p {margin: 0;padding-bottom: 5px;}
-            }
-            
-            #announce .bubble {
-                position: absolute;
-                margin: 0;
-                top: 36px;
-                right: 15px;
-            }
-            #announce img {
-                margin: 8px;
-                width: stretch;
-                width: -moz-available;
-                height: auto;
-                object-fit: cover;
-            }
-            
-            #sites {
-                background: none;
-                margin-bottom: -5px;
-                
-                & a img {width: 88px;height: 31px;}
-                & a:hover {filter: brightness(1.5) saturate(0.75);}
-            }
-            
-            /* blog article + board */
-            
-            #blog {
-                color: white;
-                padding: 0;
-            }
-            #postBoard {
-                background: #e9e9df;
-                border: 2px solid #4a5241;
-                border-radius: 8px;
-                margin: 10px 10px 9px;
-                width: fit-content;
-                box-shadow: 2px 2px #1a1c16;
-            }
-            
-            #recentpostlistdiv {
-                margin: 7px 5px;
-                text-indent: 0;
-                
-                & ul {
-                    margin: 0;
-                    padding: 0;
-                    list-style-type: none;
-                }
-                
-                & li {
-                    padding: 1px 15px;
-                    width: auto;
-                }
-                
-                & a {
+            article {
+                max-width: 600px;
+                text-align: center;
+
+                & p {text-indent: 0;}
+
+                & .bubble {
                     display: block;
-                    color: black;
-                    background: none;
-                    margin: 0 auto;
-                    width: 100%;
-                    text-align: center;
-                    font-size: 17px;
-                    font-family: "Fuzzy Bubbles", sans-serif;
-                    letter-spacing: -0.5px;
+                    margin: 1em auto 0;
+                    width: 40%;
                 }
             }
-            
-            #clickEm {
-                position: absolute;
-                width: 150px;
-                top: 54%;
-                right: -28%;
-            }
-            
-            /* status.cafe widget */
-            
-            #status {
-                position: absolute;
-                bottom: 52%;
-                left: -43%;
-                animation: hover 3s ease-in-out var(--delay) infinite;
-                --reach: 9px;
-                
-                &:hover {animation: none;}
-                
-                & #statuscafe {
-                    position: relative;
-                    background: #fff6e5;
-                    border-radius: 32px;
-                    padding: 4px 20px;
-                    width: 250px;
-                    font-size: 14px;
-                    box-shadow: 3px 3px rgba(0,0,0,0.5);
-                    z-index: 1;
-                }
-            }
-            #statuscafe-content {opacity: 0.9;}
-            
-            #status::before, #status::after {
-                content: '';
-                position: absolute;
-                background: #fff6e5;
-                border-radius: 32px;
-                width: 30px;
-                height: 30px;
-                box-shadow: 3px 3px rgba(0,0,0,0.5);
-                pointer-events: none;
-            }
-            #status::before {
-                top: -22px;
-                left: 25px;
-                animation: speechPulse 1.5s ease-in-out infinite;
-            }
-            #status::after {
-                width: 25px;
-                height: 25px;
-                top: -47px;
-                left: 55px;
-                animation: speechPulse 1.5s ease-in-out 0.75s infinite;
-            }
-            
-            @keyframes speechPulse {
-                0%, 100% {}
-                50% {transform: scale(1.1);}
+
+            img.clouds {
+                display: block;
+                border: 1px solid black;
+                border-radius: 4px;
+                margin: 1em;
+                width: calc(100% - 2px - 2em);
+                height: 180px;
+                object-fit: cover;
+                box-shadow: 0 1px black;
             }
         </style>
     </head>
     <body>
         <div id="container">
-            <header>
-                <a href="/index.html"><img class="banner" src="/images/sprites/siteBanner.jpeg"></a>
-                <a id="clap" href="//clap.fc2.com/post/lgplayer13/?url=https%3A%2F%2Flgplayer13.neocities.org%2F&title=LG+Productions+homepage" target="_blank" title="click to clap!"><img src="//clap.fc2.com/images/button/pink/lgplayer13?url=https%3A%2F%2Flgplayer13.neocities.org%2F&amp;lang=en" alt="Web Clap by FC2" style="border:none;" /></a>
-            </header>
-            <nav>
-                <a href="/about.html">About</a><a href="/games.html">Games</a><a href="/blog.html">Blog</a>
-            </nav>
-            
-            <marquee id="splashes"><script src="/javascript/splashtexts.js"></script></marquee>
-            <marquee id="birthday" style="display: none;"><b class="rainbow-text">Oh hey, today is my birthday!</b></marquee>
-            
-            <main>
-                <a class="charLink" href="/about.html" style="top: 7%;left: -39%;--width: 208px;"><img src="/images/sprites/creepah.png" title="now with a big lack of 3D!"><span>About</span></a>
-                <div id="status">
-                    <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div>
-                </div>
-                <script src="https://status.cafe/current-status.js?name=lgplayer13" defer></script></div>
-                
-                <article id="announce" class="article-two" style="grid-row: span 2;">
-                    <h2>latest announcement<span>09/30/25</span></h2>
-                    <div>
-                        <h3>George 1 Remastered is now on itch.io</h3>
-                        <img src="images/links/announcement.png"> <!-- all images should be around 600px - 800px in height -->
-                        <a class="bubble" href="https://lgplayer13.itch.io/george-1-remastered-widescreen-port" target="_blank">Go now!</a>
-                        <p class="lefty">Remember that jumping triangle from the kids' coding website? Well, guess what? Now he's in <b>16:9!!</b> Check out the <a href="https://lgplayer13.itch.io/george-1-remastered-widescreen-port" target="_blank">GTJT Remastered Widescreen Port</a> today!</p>
-                    </div>
-                </article>
-                
-                <article class="article-one">
-                    <h2>who is this?</h2>
-                    <p class="lefty">Good morning! I'm <b class="lg">LG</b>, a moody guy who makes games.<br><small>pronouns: he/him | 17+</small><br>Welcome to my <abbr title="the space is very much intentional">web site</abbr>, where I ramble and show off.</p>
-                    
-                    <div style="padding: 0 10px;">
-                        <small>take it! it's <b>yours</b>! (don't hotlink!)</small><br>
-                        <img src="/images/buttons/LGversion2.gif"><img style="margin-left: 5px;" src="/images/buttons/LGversion2.png">
-                    </div>
-                </article>
-                <article class="article-one">
-                    <h2>quick nav</h2>
-                    <div class="links">
-                        <a href="art.html">Art</a><a href="characters.html">Characters</a><a href="museum.html">Museum</a><a href="links.html">Links</a>
-                        <div class="blurb">tip: you should also view <a href="/sitemap.html">this map</a>!</div>
-                    </div>
-                </article>
-                
-                <div class="hotlinks article-wide flex">
-                    <a href="games/george-1.5.html" style="--bg: url(images/links/georgeseriesbg.jpg);">George 1.5</a>
-                    <a href="https://orteil.dashnet.org/igm/?g=https://file.garden/Yhwc9XZFah3TM9iw/AfterHoursX.txt" target="_blank" style="--bg: url(images/links/ahxbg.jpg);--dim: 0.1;">After Hours X</a>
-                    <a href="https://lgplayer13.itch.io/sids-adventure-widescreen-port" target="_blank" style="--bg: url(images/links/sidventurebg.jpg);">Sid's Adventure</a>
-                </div>
-                
-                <article id="updates" class="article-one">
-                    <h2>changelog</h2>
-                    <ul class="scroll">
-                        <li>12/01/26<br>Started Character Gallery, new Archive page, tidied up Links page</li>
-                        <li>10/07/26<br>Added tags to blog posts, fixed links, tidied up CSS</li>
-                        <li>10/03/26<br>Released version 5.0! It overhauls basically every page ever, while introducing a bunch of new ones.</li>
-                        <li><a class="bubble" href="patch-notes.html">See more</a></li>
-                    </ul>
-                </article>
-                <article class="article-two">
-                    <h2>what is this place?</h2>
-                    <p>In case you're lost, don't worry. I'll bring you up to speed. This web site was launched in 2023 as an experiment of sorts, back when my dumbass didn't know the difference between padding and margins.</p><p>These days, it serves as the place where I rant about life and mess with CSS. If you have any more questions, I've probably <a href="faq.html">already answered them</a>. Enjoy your stay!</p>
-                </article>
-                
-                <article id="blog" class="article-wide background" style="--bg: url(/images/backgrounds/quakcers.png);">
-                    <p>Oh, and one more thing: I have a <b>blog!</b><span class="sparky"> (click <abbr title="the yellow one with wings">Sparky</abbr> for more)</span> There used to be a monthly schedule, but now posts are just written whenever; the latest one is below.</p>
-                    <div id="postBoard">
-                        <p id="recentpostlistdiv"></p>
-                    </div>
-                </article>
+            <article>
+                <h2>Welcome to LG Productions.</h2>
 
-                <div id="extras" class="article-wide">
-                    <a href="https://lgplayer13.atabook.org/"><img src="/images/icons/guestbook.png">Sign my guestbook!</a>
-                </div>
-                
-                <a class="charLink" href="/games.html" style="right: -40%;--width: 192px;"><img src="/images/sprites/justGeorge.svg" title="for a guy with no fingers, he certainly holds it well" alt="george with a familiar remote"><span>Games</span></a>
-                <a class="charLink" href="/blog.html" style="bottom: 48%;right: -33%;--width: 192px;"><img src="/images/sprites/justSparks.svg" title="the lore goes deep i tell you" alt="sparky reading a book"><span>Blog</span></a>
-                
-                <img id="clickEm" class="gif" src="/images/gifs/clickThem.gif" alt="arrow pointing up to George">
-            </main>
-        
-            <footer-component></footer-component>
+                <img class="clouds" src="images/backgrounds/cloudySkies.png">
+
+                <p>Deep within the endless void, a light catches your gaze.<br>It's not the biggest, nor is it the brightest, but it has your attention anyhow.</p>
+                <p>It's cloudy. A strange feeling of emptiness washes over you, yet you feel tempted to step closer. Peeking inside, you see it; a harmless place, having changed so much right under everyone's eye.</p>
+
+                <p class="centered-text"><b>Will you ditch this lifeless void and proceed into the light?</b><br><small>(this site is PG-13, and contains minimal swearing in most areas.)</small></p>
+                <a class="bubble" href="main.html">Sure, why not?</a>
+            </article>
         </div>
-        
-        <!-- my first javascript (ever!) -->
-        <script>
-            const month = new Date().getMonth();
-            const date = new Date().getDate();
-            
-            // christmas lights
-            if (month == 11) {document.body.innerHTML += `<div class="hangingDecor" style="--img: url(/images/decor/christMass.png)"></div>`;}
-            
-            // birthday stuffs
-            if (month == 0 && date == 13) {
-                document.getElementById("splashes").style.display = "none";
-                document.getElementById("birthday").style.display = "inline-block";
-                
-                document.body.innerHTML += `<div class="hangingDecor" style="--img: url(/images/decor/birthdayDecor.png)"></div>`;
-                document.body.style.backgroundImage = `linear-gradient(135deg, rgba(76, 57, 96, 0.87), rgba(112, 41, 69, 0.87)), url("/images/backgrounds/checkeredbg.png")`;
-            }
-        </script>
     </body>
 </html>

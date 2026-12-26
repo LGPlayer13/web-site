@@ -5,32 +5,28 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <script src="/javascript/blog.js" type="text/javascript" defer></script>
         <style>
             :root {
-                --bgGradient1: rgba(233,233,223,0.87);
-                --bgGradient2: rgba(158,199,108,0.87);
-
-                --hue: #4a5241;
-                --darkHue: #1a1c16;
+                --hue: #566447;
                 --bgHue: #e9e9df;
             }
-            
-            footer {
-                --color: black;
-                --shadow: #838383;
-            }
-            
+
+            body {--bgImg: url(/images/backgrounds/branches.png);}
+            footer {--color: white;}
+
             /* blog stuffs */
             
             #recentpostlistdiv {
                 position: relative;
                 background: rgba(0,0,0,0.1);
-                border: 2px solid var(--hue);
+                border: 1px solid black;
+                border-radius: 4px;
                 margin: 1em 2em;
                 padding: 1em 2em;
+                box-shadow: 0 1px black;
                 overflow: visible;
 
                 & ul {
@@ -75,24 +71,12 @@
                 bottom: -10px;
                 right: -20px;
             }
-            
-            #yearSort {
-                position: absolute;
-                background: rgba(0,0,0,0.1);
-                border: 2px solid var(--hue);
-                padding: 2px 12px;
-                width: 70px;
-                top: -26px;
-                right: 2em;
-                font-size: inherit;
-                font-family: inherit;
-                text-align: center;
-                
-                &:hover {
-                    color: white;
-                    background: var(--hue);
-                    cursor: pointer;
-                }
+
+            iframe {
+                border: none;
+                width: stretch;
+                width: -moz-available;
+                height: 217px;
             }
         </style>
     </head>
@@ -103,13 +87,13 @@
             <div class="hangingDecor" style="--img: url(/images/decor/hangingLeaves.png);"></div>
 
             <main>
-                <h1>Blog</h1>
-                <img class="gif" style="top: 8%;right: -56%;" src="/images/gifs/it'sALotBlurb.gif" alt="it's a lot, i know">
+                <h1>Blog<img src="images/icons/h1-blog.png"></h1>
+                <img class="gif" style="top: 8%;right: -50%;" src="/images/gifs/it'sALotBlurb.gif" alt="it's a lot, i know">
                 
                 <article class="article-wide">
                     <h2>a blog, you say?</h2>
-                    <p>Welcome to my blog! This is where I rant about stuff that happens in my life. From progress reports to school rants, game announcements to meaningless garbage; this blog has it all. It's basically a glorified diary, and I don't expect you to read all of it.</p>
-                    <p>Typically, blog posts with song names are "life updates". I will say, though, a handful of these posts contain personal stuff that people <b>probably wouldn't be comfortable reading</b>. Not every post is like this, thankfully, but the outliers will have a trigger warning at the top.</p>
+                    <p>Welcome to my blog! This is my personal sanctum, like a diary of sorts. Unlike the rest of this site, this place contains uncensored swearing and (sometimes) depressing stuff. But other than that, it's the one-stop-shop for all my unfiltered ramblings about life. <small>There's also a microblog for good measure.</small></p>
+                    <p>I didn't know how to run a blog for an embarrasingly long duration of time, so there's some dusty old links kept for archival purposes. Peruse them at your own leisure.</p>
                     
                     <h3 style="margin: 1em 2em;">without further ado, here be the posts!</h3>
                     <p id="recentpostlistdiv"></p>
@@ -117,16 +101,15 @@
                     <p>Visit the <a href="blog/archive.html">Archive page</a> for the complete list of posts.</p>
                 </article>
                 
-                <article class="article-two">
-                    <h2>the blog 2: the second part</h2>
-                    <p>In case you're wondering what this particular article is talking about, wonder no more! For those who might actually remember, <a href="museum/archives.html">ancient versions of the site</a> had a completely different blog.</p>
-                    <p>That version of the blog is now known as the 'Old Blog', and is, in all honesty, pretty terrible. I didn't use Zonelets or any fancy Javascript (nor did I even know any), and it resulted in a very interesting ten months. Click the pink buttons and read away!</p>
+                <article class="article-two" style="padding: 0;">
+                    <h2>microblog</h2>
+                    <iframe src="blog/microblog.html"></iframe>
                 </article>
                 <article class="article-one">
                     <h2>old stuffs</h2>
                     <div class="links">
                         <a href="blog/old-blog.html">Old Blog</a><a href="blog/old-backlog.html">Old Backlog</a><a href="blog/old-devlog.html">Old Devlog</a>
-                        <div class="blurb"><u>NOTE:</u> these pages are very old. i don't visit them often, and they usually make me cringe.</div>
+                        <div class="blurb"><u>NOTE:</u> these pages are very old. i don't visit them often, but they usually make me cringe.</div>
                     </div>
                 </article>
 
@@ -137,30 +120,5 @@
             
             <footer-component></footer-component>
         </div>
-        
-        <script>
-            const date = new Date();
-            const sorter = document.getElementById("yearSort");
-            
-            let selectedYear = date.getFullYear() + 1;
-            
-            function sortPosts() {
-                selectedYear -= 1;
-                
-                if (selectedYear == 2023) {
-                    sorter.innerHTML = "All";
-                    selectedYear = date.getFullYear() + 1;
-                    for (let i = 0; i < postListChildren.length; i++) {
-                        postListChildren[i].style.display = "list-item";
-                    }
-                } else {
-                    sorter.innerHTML = selectedYear;
-                    for (let i = 0; i < postListChildren.length; i++) {
-                        if (postListChildren[i].innerHTML.includes(selectedYear)) { postListChildren[i].style.display = "list-item";}
-                        else { postListChildren[i].style.display = "none"; }
-                    }
-                }
-            }
-        </script>
     </body>
 </html>

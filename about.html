@@ -5,16 +5,12 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <style>
-            :root {
-                --bgGradient1: rgba(203, 102 ,203, 0.87);
-                --bgGradient2: rgba(227, 151, 78, 0.87);
-
-                --hue: #912e66;
-                --darkHue: #361127;
-                --bgHue: #f9e6db;
+            @font-face {
+                font-family: 'Geroge';
+                src: url("fonts/geroge.ttf")
             }
 
             main {
@@ -24,13 +20,12 @@
             /* top of page */
 
             #itsme {
-                padding-top: 0;
-
                 & img {
                     display: block;
-                    border: 2px ridge var(--darkHue);
+                    border: 2px outset var(--hue);
                     border-radius: 5px;
                     margin: 0.45em;
+                    margin-bottom: 0;
                     width: stretch;
                     width: -moz-available;
                 }
@@ -56,7 +51,7 @@
 
             .fav {
                 background: white;
-                border: 1px dotted var(--darkHue);
+                border: 1px dotted black;
                 margin: 1em;
                 text-align: center;
 
@@ -69,9 +64,11 @@
 
             #quote {
                 color: white;
+                margin: 0 1em;
                 font-size: 20px;
                 text-align: center;
                 text-shadow: 0 0 10px black;
+                font-family: "Geroge", sans-serif;
                 animation: hover 3s ease-in-out infinite;
                 --reach: 7px;
 
@@ -85,14 +82,15 @@
                 color: white;
                 position: absolute;
                 background: var(--hue);
-                border-top-right-radius: 8px;
+                border: 1px solid black;
+                border-style: solid none none none;
+                border-top-right-radius: 4px;
                 padding: 4px;
                 max-width: 50%;
                 left: 0;
                 bottom: 0;
                 font-size: smaller;
-                box-shadow: 2px 2px var(--darkHue);
-                transition: opacity 0.2s;
+                box-shadow: 2px 0 black;
 
                 & a {color: white;}
 
@@ -101,13 +99,21 @@
                     background: var(--bgHue);
                 }
             }
+            .credit {
+                opacity: 0;
+                color: white;
+                position: absolute;
+                bottom: 3px;
+                right: 3px;
+                font-size: smaller;
+            }
 
             /* fun things */
 
             #sumicChannel {
-                top: 7cm;
-                left: -11%;
-                animation: hover 3s ease-in-out var(--delay) infinite;
+                top: 7.6cm;
+                left: -7%;
+                animation: hover 3s ease-in-out infinite;
                 z-index: 1;
                 --reach: 9px;
             }
@@ -167,8 +173,10 @@
                 overflow: hidden;
                 --dim: 0.2;
 
+                & span {transition: opacity 0.2s;}
+
                 &:hover {--dim: 0.35;}
-                &:hover .photoblurb {opacity: 1;}
+                &:hover span {opacity: 1;}
             }
             
             mark {background-color: wheat;}
@@ -185,6 +193,8 @@
             }
             .blinkies {
                 height: 20px;
+                overflow: hidden;
+
                 & img {
                     width: 150px;
                     height: 20px;
@@ -206,11 +216,11 @@
             <header-component></header-component>
 
             <main>
-                <h1>About</h1>
+                <h1>About<img src="images/icons/h1-about.png"></h1>
 
-                <img class="gif" style="top: 3cm;left: -19%;" src="/images/gifs/cd.gif" alt="compact disc">
-                <img class="gif" style="top: 14cm;right: -19%;" src="/images/gifs/shields.gif" alt="shields by grizzly bear">
-                <img class="gif" style="top: 19cm;left: -19%;" src="/images/gifs/pigPlushie.gif" alt="pig plushie">
+                <img class="gif" style="top: 3cm;left: -17%;" src="/images/gifs/cd.gif" alt="compact disc">
+                <img class="gif" style="top: 14cm;right: -18%;" src="/images/gifs/shields.gif" alt="shields by grizzly bear">
+                <img class="gif" style="top: 19cm;left: -18%;" src="/images/gifs/pigPlushie.gif" alt="pig plushie">
 
                 <div id="sumicChannel" class="decor flex">
                     <img id="disc" src="/images/sprites/disc.svg">
@@ -239,13 +249,10 @@
                 
                 <article class="article-two">
                     <h2>a blurb about me</h2>
-                    <p>Good morning! I'm <b class="lg">LG</b> <small>(he/him)</small>, the owner of this here web site. I've been on the web since I was far too young, and I'm still going strong today. My whole schtick is making <a href="games.html">dinky games</a> on Scratch and IGM, though I've been dabbling in video-making as of late.</p>
-                    <p>I uh, don't really do much besides that. In my spare time, you'll usually find me browsing Youtube or dozing off. It's fun!</p>
-                    <p>Anyhoo, I hope you like my site. Web dev is pretty cool.</p>
-
-                    <div id="aliases">
-                        <p class="lefty">past aliases: LGameMaker13, LGamePlayer13</p>
-                    </div>
+                    <p>Good morning! I'm <b class="lg">LG</b> <small>(he/him)</small>, the owner of this here web site. I've been on the web since I was far too young, and I'm still going strong today. I'm very reserved and full of social anxiety, and often come off as overly self-doubtful. Just know that I'm trying to break out of that!</p>
+                    <p>My whole schtick is making <a href="games.html">dinky games</a> on Scratch and IGM, though I've been dabbling in video-making as of late. I consider myself a novice at basically everything. I uh, don't really do much besides that.</p>
+                    <p>In my spare time, you'll usually find me browsing Youtube, vibing to music, or dozing off. I'm a simple man, get off my case.</p>
+                    <p>Anyhoo, I hope you enjoy your stay. Web dev is pretty cool.</p>
 
                     <img id="cory" src="/images/sprites/plushCory.png" alt="a plushie of cory" title="this page is cory-approved">
                 </article>
@@ -255,6 +262,7 @@
                     <img src="/images/buttons/1neo1.gif">
                     <img src="/images/buttons/a102.jpg">
                     <img src="/images/buttons/dogBopBTA.gif">
+                    <img src="/images/buttons/2childlibrary.gif">
                     <a href="timeline.html"><img src="/images/buttons/3folder1.png" title="what secrets lie ahead?"></a>
                 </div>
 
@@ -262,15 +270,15 @@
                     <h2>my favorite things</h2>
                     <div class="fav">
                         <h3>video games</h3>
-                        <p><mark>minecraft</mark>, rhythm heaven fever, baldi's basics, OMORI, cookie clicker, wii sports</p>
+                        <p><mark>minecraft</mark>, rhythm heaven, baldi's basics, OMORI, cookie clicker, wii sports, pizza tower, pikmin</p>
                     </div>
                     <div class="fav">
                         <h3>music</h3>
-                        <p>quadeca, radiohead, <mark>grizzly bear</mark>, vampire weekend, beck, tame impala, bill wurtz</p>
+                        <p>quadeca, radiohead, <mark>grizzly bear</mark>, vampire weekend, beck, tame impala, GUM, bill wurtz, MGMT</p>
                     </div>
                     <div class="fav">
                         <h3>movies/shows</h3>
-                        <p>holes, coraline, isle of dogs, arrested development, silicon valley, <mark>TAWOG</mark>, clarence</p>
+                        <p>holes, coraline, up, isle of dogs, arrested development, silicon valley, <mark>TAWOG</mark>, clarence</p>
                     </div>
                     <div class="fav">
                         <h3>obscure stuff</h3>
@@ -282,12 +290,13 @@
                     <h2>no, really. who are you?</h2>
                     <p>Guess I might as well share more. I'm some guy on the web who can't wrap his head around life. I'm still on this path of trying to reinvent myself, and give new meaning to my online identity. If I could go back in time, I would definitely change my username.</p>
                     <p class="blurb">If you're wondering what 'LG' stands for, it might take a while for me to tell you. I have yet to redefine it.</p>
-                    <p>My interests include gaming, sleeping, programming, walking, <a href="museum/collections.html">collecting stuff</a>, and ranting. This site is the one place I feel "safe" being myself in, since I'm waaaay too shy to express myself in the real world. Could be that I'm too niche.</p>
-                    <p>I also like music, mainly because it sounds good. If you ever saw me in the real world, I'd probably have an airpod in my ear. Here's a good tip for airpod wearers: <i>turn the volume down</i>. If you'd like to keep your ears from sporadically ringing like mine do, maybe dial back the loudness.</p>
-                    <p>I think you reading this already gives you more information about me than most people would ever know. I'm a very reserved person, and I have a bad habit of avoiding all kinds of social interaction. ...I should probably start thinking about that.</p>
+                    <p>My interests include gaming, sleeping, programming, walking, <a href="museum/collections.html">collecting stuff</a>, and ranting. This site is the one place I feel "safe" being myself in, since I'm waaaay too shy to express myself in the real world. Could be that I'm too niche. <small>Though I may actually be proud of that "niche-ness".</small></p>
+                    <p>I also like music, mainly because it sounds good. If you ever see me in the real world, I'd probably have an airpod in my ear. My music taste may not be terribly expansive, but I cherish the artists I follow dearly.</p>
+                    <p>As much as people like to call me "nonchalant" and "emo", I'm really not. I'm a goofball at heart, and it's comically easy to make me laugh.</p>
+                    <p>I think you reading this already gives you more information about me than most people would ever know. Like I mentioned at the start, I'm a very reserved person, and have a bad habit of avoiding all kinds of social interaction. <small>If I know you in real life, sorry in advance.</small></p>
                 </article>
 
-                <article class="article-wide blinkies">
+                <div class="article-wide blinkies">
                     <marquee>
                         <img src="images/buttons/blinkies/0068-mainframe.gif">
                         <img src="images/buttons/blinkies/0221-cd.gif">
@@ -303,7 +312,7 @@
                         <img src="images/buttons/blinkies/thisuseristimeblind.gif">
                         <img src="images/buttons/blinkies/winter.gif">
                     </marquee>
-                </article>
+                </div>
 
                 <article class="article-half">
                     <h2>useless, yet fun facts</h2>
@@ -320,6 +329,7 @@
                 <article class="article-half background" style="--bg: url(/images/backgrounds/lizardGang.png);">
                     <span id="quote"></span>
                     <span class="photoblurb">If you like what you see, check out the <a href="museum/photography.html">photography</a> page!</span>
+                    <span class="credit">font by hyphen-lost</span>
                 </article>
 
             </main>
@@ -328,10 +338,12 @@
         </div>
         <script>
             const quotes = [
-                "Is it really wrong to like ketchup, while not liking tomatoes?",
+                "Is it wrong to like ketchup while not liking tomatoes?",
                 "Theater mode is the objectively better viewing method.",
+                "I would write more of these, but I'm not nearly profound enough.",
+                "GEORGE 2 RELEASING IN 2222",
             ]
-            document.getElementById("quote").innerHTML = `“${quotes[Math.floor(Math.random()*quotes.length)]}”<span>-LG</span>`;
+            document.getElementById("quote").innerHTML = `"${quotes[Math.floor(Math.random()*quotes.length)]}"<span>-LG</span>`;
         </script>
     </body>
 </html>

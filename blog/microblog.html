@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <title>LG Productions • Microblog</title>
+        <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style.css" type="text/css" media="all">
+        <script src="/javascript/components.js" type="text/javascript" defer></script>
+        <style>
+            #container {
+                text-align: center;
+                & > h1, > h3 {font-family: "Fuzzy Bubbles", sans-serif;}
+
+                & > p {
+                    display: none;
+                    padding: 0 10px;
+                    text-align: left;
+                }
+            }
+
+            #container.is-iframe {
+                margin: auto;
+                padding: 0;
+
+                & > h1, > h3, #headBack, footer {display: none;}
+                & > p {display: block;}
+            }
+
+            h1 {margin-bottom: 2px;}
+            h3 {margin: 0 0 1em;}
+
+            article {
+                background: white;
+                border: 1px solid black;
+                margin: 9px;
+                font-size: 15px;
+                text-align: left;
+                line-height: normal;
+                overflow: hidden;
+
+                & h2 {
+                    color: white;
+                    background: var(--hue);
+                    margin: 0;
+                    padding: 0 10px;
+                    font-size: large;
+                }
+                & h2::selection, time::selection {
+                    color: black;
+                    background: var(--bgHue);
+                }
+
+                & p {
+                    padding: 0 1em;
+                    font-size: small;
+                }
+            }
+            article time {
+                margin-top: 2px;
+                float: right;
+                font-size: medium;
+                vertical-align: bottom;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <a id="headBack" href="/main.html">Head home?</a>
+            
+            <h1>microblog</h1>
+            <h3>back to <a href="/blog.html">blog home</a></h3>
+
+            <article>
+                <h2>2026-12-13<time>9:57pm</time></h2>
+                <p>hey, is this thing on? oh, good.</p>
+                <p>yeah i started a microblog. i contemplated it in my last blog post, but i've had so much shit going as of late, and i wanna write about it.<br>y'know i kinda like this, it feels like the Old Blog without being the <i>actual</i> blog.</p>
+                <p>i'm not gonna bother explaining how i write these "microposts", because that would defeat the point. who cares how i write, anyway?</p>
+                <p>still bummed that my allergies acted up RIGHT as my school's christmas concert (which i had to sing in) was starting.<br>for the first night, my voice was okay. but the second? hoo boy, i was struggling out there—so much so that i couldn't even sing the last song.</p>
+                <p>obviously i still mouthed the words and looked expressive and all, but man, what a whimper to end out on. my family was proud though, but it's not like it took much effort. at least i can finally rest my voice.</p>
+            </article>
+
+            <p>Check out the <a target="_parent" href="/blog/microblog.html">microblog page</a> for the complete list of ramblings.</p>
+            
+            <footer-component></footer-component>
+        </div>
+        <script>
+            if (window.self !== window.top) {
+                const container = document.getElementById("container");
+                container.classList.add("is-iframe");
+            }
+        </script>
+    </body>
+</html>

@@ -3,57 +3,54 @@
 
 :root {
     --hue: #006293;
-    --darkHue: #171136;
     --bgHue: #e1f0f6;
-    --linkHue: #006293;
-
-    --delay: 0s;
-    --blur: 0;
 }
-html {
-    scrollbar-color: var(--hue) var(--bgHue);
-}
+html {scrollbar-color: var(--hue) var(--bgHue);}
 
 body {
     color: black;
-    background: url(/images/backgrounds/cloudySkies.png) fixed no-repeat center/cover;
+    background: var(--bgImg) fixed no-repeat center/cover;
     margin: 0;
     text-align: center;
     font-family: "Varela", sans-serif;
     overflow-x: hidden;
+    --bgImg: url(/images/backgrounds/cloudySkies.png);
 }
-
-.bgimg {display: none !important;}
 
 /* CORE ELEMENTS */
 
 #container {
     position: relative;
-    margin: .5rem auto 3rem;
+    margin: var(--marg) auto 3rem;
     max-width: var(--width);
     z-index: 1;
+    --marg: .5rem;
     --width: 55rem;
 
     &::selection {
         color: white;
         background: var(--hue);
     }
+
+    &:not(:has(img.banner)) {--marg: 3rem;}
 }
 
 main {
     display: grid;
     position: relative;
     grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
+    gap: 7px;
 }
 
-a:not(.off) {color: var(--linkHue);}
+a:not(.off) {color: var(--hue);}
 a:hover {text-decoration: none;}
 
 /* header and footer */
 
 header {
     position: relative;
+    margin-bottom: 1em;
+
     & .banner {
         border: 1px solid black;
         width: calc(100% - 2px);
@@ -85,8 +82,8 @@ footer {
     color: var(--color);
     margin-top: 4em;
     text-shadow: 1.25px 1.25px 1px var(--shadow);
-    --color: white;
-    --shadow: black;
+    --color: black;
+    --shadow: transparent;
     
     & span {margin: 0 8px;}
 }
@@ -95,11 +92,18 @@ footer a {color: var(--color) !important;}
 main > h1, h3.article-two {
     color: white;
     background: var(--hue);
-    margin: 0 0 3px;
-    padding: 10px;
+    border: 1px solid black;
+    border-radius: 4px;
+    margin: 0;
+    padding: 8px 15px;
     text-align: left;
-    text-shadow: 3px 3px var(--darkHue);
-    box-shadow: 3px 3px var(--blur) var(--darkHue);
+    text-shadow: 0 3px black;
+    box-shadow: 0 2px black;
+
+    & img {
+        margin-left: 13px;
+        vertical-align: middle;
+    }
 }
 main > h1 {grid-column: 1 / -1;}
 
@@ -131,17 +135,15 @@ article {
 
 article > h2, details.big summary {
     color: white;
-    background: var(--hue);
+    background: linear-gradient(90deg, var(--hue) 50%, transparent);
     margin: 0;
     padding: 2px 10px;
     font-size: 21px;
     font-weight: bold;
     text-align: left;
     text-shadow: 0 2px black;
-    
-    &:first-child {
-        border-radius: 4px 4px 0 0;
-    }
+
+    &:first-child:is(h2) {border-radius: 4px 4px 0 0;}
     
     & span {
         margin-left: .5em;
@@ -149,12 +151,47 @@ article > h2, details.big summary {
         font-size: small;
     }
 }
-article summary {cursor: pointer;}
+
+article summary {
+    cursor: pointer;
+    & small {
+        margin-top: 3px;
+        float: right;
+    }
+}
+
 article > h3, details > h3 {margin: 1em;}
+
+article {
+    & p {
+        padding: 0 10px;
+        text-indent: 1.5em;
+    }
+    & p[class^="left"], p.righty {text-indent: 0;}
+    & p.leftyy {padding: 0 1.17em;}
+
+    & p.righty {text-align: right;}
+    
+    & q, .centered-text { /* quotes and centered text */
+        display: block;
+        text-align: center;
+        text-indent: 0 !important;
+    }
+}
+
+main h1, main > h3, article h2, article summary, dt {
+    &::selection, span::selection {
+        color: black;
+        background: var(--bgHue);
+    }
+}
+
+/* details n' stuff */
 
 details:not([class]) {
     background: white;
-    border: 1px dotted var(--darkHue);
+    border: 1px dotted black;
+    border-radius: 4px;
     margin: 1em;
     padding: 8px;
 
@@ -178,28 +215,14 @@ details.info {
     }
 }
 
-main h1, main > h3, article h2, article summary {
-    &::selection, span::selection {
-        color: black;
-        background: var(--bgHue);
+dl {
+    padding: 9px;
+    & dt {
+        color: var(--bgHue);
+        background: var(--hue);
+        padding: .5em;
     }
-}
-
-article {
-    & p {
-        padding: 0 10px;
-        text-indent: 1.5em;
-    }
-    & p[class^="left"], p.righty {text-indent: 0;}
-    & p.leftyy {padding: 0 1.17em;}
-
-    & p.righty {text-align: right;}
-    
-    & q, .centered-text { /* quotes and centered text */
-        display: block;
-        text-align: center;
-        text-indent: 0 !important;
-    }
+    & dd {margin: 1em;}
 }
 
 /* article classes */
@@ -231,38 +254,36 @@ article {
 }
 
 .links > a {
-    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%);
     border: 1px solid black;
     border-radius: 4px;
     padding: 7px 1em;
     font-size: larger;
     transition: letter-spacing 0.25s ease;
-    box-shadow: 0 1px black;
+    box-shadow: 0 1px black, 0 0 20px var(--bgHue) inset;
     
     &:hover {
         color: white;
         background: var(--hue);
+        box-shadow: 0 1px black;
         letter-spacing: 1px;
     }
 }
 
-.hotlinks {gap: 8px;}
+.hotlinks {gap: 7px;}
 
 .hotlinks a {
     flex: 1;
-    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%) center/cover;
     border: 1px solid black;
     border-radius: 6px;
     padding: 18px 20px;
     font-size: larger;
     font-weight: bold;
     transition: letter-spacing 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-    box-shadow: 0 3px black;
+    box-shadow: 0 2px black;
     --dim: 0.25;
     
     &:hover {
         letter-spacing: 2px;
-        box-shadow: 3px 3px var(--darkHue), -1px -1px 2px white inset;
     }
 
     & span {
@@ -271,6 +292,9 @@ article {
     }
 }
 
+.links > a, .hotlinks a {
+    background: linear-gradient(to bottom, transparent 50%, rgb(27,27,27,0.1) 50% 100%), var(--bgHue);
+}
 
 .art {
     display: flex;
@@ -300,9 +324,9 @@ article {
 
 /* BUBBLES */
 
-.bubble {
+.bubble, .flexlinks a {
     display: inline-block;
-    background: linear-gradient(to bottom, var(--bgHue) 50%, #ccdde5 50% 100%);
+    background: linear-gradient(to bottom, transparent 50%, rgb(27,27,27,0.1) 50% 100%), var(--bgHue);
     border: 1px solid black;
     border-radius: 4px;
     margin: 5px 10px;
@@ -313,7 +337,7 @@ article {
     transition: box-shadow 0.25s ease, transform 0.25s ease;
     box-shadow: 0 2px black;
 }
-.bubble:not(.off):hover, .hotlinks a:hover {
+.bubble:not(.off):hover, .hotlinks a:hover, .flexlinks a:hover {
     color: white;
     background: var(--hue);
     transform: translateY(2px);
@@ -325,6 +349,19 @@ div:has(#links) > .bubble {
     padding: 3px 0;
     width: stretch;
     width: -moz-available;
+}
+
+.flexlinks {
+    display: flex;
+    margin: 0 1em;
+    text-align: center;
+    gap: 10px;
+
+    & a {
+        flex: 1;
+        margin: 0;
+        font-weight: normal;
+    }
 }
 
 /* EXTRA LINKS */
@@ -348,28 +385,6 @@ div:has(#links) > .bubble {
     --bg: transparent;
 }
 
-.flexlinks {
-    display: flex;
-    margin: 0 1em;
-    text-align: center;
-}
-.flexlinks a {
-    display: inline-block;
-    flex: 1;
-    color: black;
-    background: var(--hue2);
-    border: 2px solid var(--hue);
-    border-radius: 8px;
-    margin: 3px;
-    padding: 5px;
-    text-decoration: none !important;
-
-    &:hover {
-        background: var(--hue) !important;
-        border-color: var(--hue) !important;
-    }
-}
-
 #extras {
     display: flex;
     margin-top: 5px;
@@ -380,7 +395,7 @@ div:has(#links) > .bubble {
     display: inline-block;
     background: var(--bgHue);
     border: 1px solid var(--hue);
-    border-radius: 16px;
+    border-radius: 8px;
     margin: 2px 0.25em;
     padding: 2px 3em;
     min-width: 150px;
@@ -536,7 +551,7 @@ hr {border: 0;}
     width: 15%;
 }
 article hr {
-    border-bottom: 2px dashed var(--darkHue);
+    border-bottom: 2px dashed black;
     margin: 1em auto;
     width: 90%;
 }
@@ -564,15 +579,12 @@ article hr {
     text-align: left;
 }
 .blurb {
-    margin-top: 8px;
+    margin: 8px 0;
     font-size: smaller;
-}
 
-p.blurb {
-    margin-bottom: 0;
-    text-indent: 0;
+    &:is(p) {margin-bottom: 0;}
+    &:is(div) {padding: 0 6px;}
 }
-div.blurb {padding: 0 6px;}
 
 b.lg {
     color: white;
@@ -612,7 +624,6 @@ b.lg {
 #container > marquee {
     background: var(--bgHue);
     border: 1px solid black;
-    margin-top: 1em;
     padding: 2px;
     white-space: nowrap;
     box-shadow: 0 1px black;

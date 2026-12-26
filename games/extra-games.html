@@ -5,17 +5,15 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <style>
             :root {
                 --hue: #148a8a;
-                --darkHue: #147a7a;
                 --bgHue: #dbf9f1;
             }
             body {
-                background-image: url(images/extras.png), linear-gradient(#96e6e6);
-                background-repeat: repeat;
+                background: url(images/extras.png), linear-gradient(#96e6e6) repeat;
                 background-size: 100px, auto;
                 animation: extraScroll 5s linear infinite;
                 --scroll: -100px;
@@ -24,17 +22,11 @@
                 100% {background-position: var(--scroll) var(--scroll), 0;}
             }
 
-            footer {
-                --color: black;
-                --shadow: transparent;
-            }
-
             article {
                 box-shadow: none;
                 & h2 {border: none;}
             }
             .lefty {padding: 0 2em;}
-            .bgimg {display: none;}
 
             /* non-game things */
 
@@ -54,7 +46,7 @@
             #notice {
                 background: #e9c97b;
                 border-radius: 2em;
-                margin: 0 .5em;
+                margin: .5em;
                 padding: .25em .5em;
                 font-size: large;
                 text-align: center;
@@ -80,16 +72,18 @@
             
             .game .desc {
                 flex: 3;
-                border: 2px solid var(--hue);
-                border-radius: 12px;
-                padding: 9px 0;
+                border: 1px solid black;
+                border-radius: 4px;
+                padding: 0 0 9px;
+                box-shadow: 0 1px black;
+                overflow: hidden;
 
                 & h3 {
                     color: white;
                     background: var(--hue);
-                    border-radius: 12px;
-                    margin: 0 .1em;
-                    padding: 3px 10px 1px;
+                    margin: 0;
+                    padding: 3px 10px;
+                    text-shadow: 0 2px black;
                 }
                 & p {text-indent: 0;}
             }
@@ -98,7 +92,7 @@
                 display: block;
                 color: #5f4f29;
                 background: linear-gradient(#ffbe1e, #e9ca7d);
-                border: 3px solid black;
+                border: 2px solid black;
                 border-radius: 1em;
                 margin: 0 .5em 0 auto;
                 width: fit-content;
@@ -106,6 +100,7 @@
                 font-size: large;
                 font-weight: bold;
                 text-decoration: none;
+                box-shadow: 0 1px black;
             }
 
             header h1, .game h3 {
@@ -178,7 +173,7 @@
                 </article>
             </main>
 
-            <a class="goHome" href="/index.html">&lt;- Go back home?</a>
+            <a class="goHome" href="/main.html">&lt;- Go back home?</a>
             
             <footer-component></footer-component>
         </div>

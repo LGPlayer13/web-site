@@ -18,10 +18,8 @@
 
             .info {
                 display: flex;
-                text-align: center;
-
                 & p {
-                    padding: 0 3em;
+                    padding-right: 3em;
                     text-indent: 0;
                 }
             }
@@ -42,9 +40,11 @@
             }
 
             section {
-                background: gainsboro;
-                border: 2px solid var(--darkHue);
-                border-radius: 6px;
+                background: var(--darkHue);
+                border: 1px solid black;
+                border-radius: 4px;
+                box-shadow: 0 1px black;
+                overflow: hidden;
 
                 & h3 {
                     color: var(--bgHue);
@@ -60,7 +60,9 @@
             }
             section ul {
                 display: flex;
-                padding: 0 1em;
+                background: gainsboro;
+                margin: 0;
+                padding: 1em;
                 list-style-type: none;
                 justify-content: center;
                 flex-wrap: wrap;
@@ -81,12 +83,13 @@
                     display: block;
                     color: black !important;
                     background: var(--bgHue) !important;
-                    border: 2px solid var(--hue);
+                    border: 1px solid black;
                     border-radius: 6px;
                     font-size: large;
                     text-decoration: none;
                     transition: letter-spacing 0.25s ease;
                 }
+
                 & a[href]:hover {
                     color: var(--bgHue) !important;
                     background: var(--hue) !important;
@@ -99,11 +102,21 @@
                 width: stretch;
                 width: -moz-available;
                 text-align: center;
+                transition: transform 0.25s ease, box-shadow 0.25s ease, letter-spacing 0.25s ease;
+                box-shadow: 0 3px black;
                 overflow: hidden;
 
                 & img {
-                    border-bottom: 2px solid var(--hue);
+                    border-bottom: 1px solid black;
+                    transition: filter 0.25s ease;
                     width: 100%;
+                }
+
+                &[href]:hover {
+                    transform: translateY(3px);
+                    box-shadow: none;
+
+                    & img {filter: brightness(1.2);}
                 }
             }
             section a.row {
@@ -138,8 +151,10 @@
     </head>
     <body>
         <div id="container">
+            <a class="bubble headBack" href="/main.html">Head home?</a>
+
             <main>
-                <h1>Character Gallery<span><a href="/index.html">Go home?</a></span></h1>
+                <h1>Character Gallery</h1>
                 
                 <article class="article-wide">
                     <h2>top-tier character design</h2>
@@ -147,7 +162,7 @@
                         <div>
                             <p>Like any amateur game designer, I've made a crap-ton of OCs (original characters) that I've barely put any real thought into. The result? Well, a bunch of shapes with two dots for eyes.</p>
                             <p>Most of these characters either haven't been developed in years, or I haven't even gotten around to <i>designing</i> them yet. Because of this, the character gallery is in a pretty barren state at the moment. I'll get around to writing the George Series lore on a proper document, just not right now.</p>
-                            <p>As of right now, pretty much all of my characters are due for major rewrites. The George Series especially has been in limbo since 2022. While it may take a while for real "lore" to be written, please enjoy the few tidbits I've given here.</p>
+                            <p>As of right now, pretty much all of my characters are due for major rewrites. The Sid's Adventure gang especially has been in limbo since 2023. While it may take a while for real "lore" to be written, please enjoy the few tidbits I've given here.</p>
                         </div>
                     </div>
 

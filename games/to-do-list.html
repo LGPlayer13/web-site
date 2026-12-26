@@ -5,22 +5,16 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <style>
             :root {
                 --hue: #4c4c4c;
-                --darkHue: #303030;
                 --bgHue: #eeeeee;
             }
             body {
                 background: #d1d1d1;
                 animation: none;
-            }
-
-            footer {
-                --color: black;
-                --shadow: transparent;
             }
 
             /* actual page stuff */
@@ -34,7 +28,7 @@
 
             article {
                 box-shadow: none;
-                & h2 {border: none;}
+                & h2 {background: var(--hue);}
                 & p {text-indent: 0;}
 
                 &.youtube {--hue: #ff0033;}
@@ -42,11 +36,11 @@
                 &::before {
                     position: absolute;
                     background: var(--bgHue);
-                    border: 2px solid var(--hue);
+                    border: 1px solid black;
                     border-bottom: none;
-                    border-radius: 8px 8px 0 0;
-                    padding: 1px 15px;
-                    top: -24px;
+                    border-radius: 4px 4px 0 0;
+                    padding: 0 15px;
+                    top: -23px;
                     right: 8px;
                 }
             }
@@ -60,14 +54,13 @@
             .lefty small {font-style: italic;}
 
             .goHome {--bg: #d1d1d1;}
-            .bgimg {display: none;}
         </style>
     </head>
     <body>
         <div id="container">
             <header>
                 <h1>to-do list</h1>
-                <p>will i bother to actually finish anything here? don't get your hopes up!<br>NOTE: for George 1.5 updates, visit <a href="george-1.5.html">its page</a>.</p>
+                <p>will i bother to actually finish anything here? don't get your hopes up!<br>NOTE: for George 2 updates, visit <a href="george-2.html">its page</a>.</p>
                 <p>also, would you like to go <a href="/games.html">back to Games</a>?</p>
             </header>
 
@@ -90,7 +83,7 @@
                 <article class="article-one hiatus">
                     <h2>Fire Forge<span>IGM</span></h2>
                     <p>The basic UI design and inventory are there, but the idea is far from fleshed out.</p>
-                    <p>I've put it on hold to make time for RTM!, for the time being (sorry).</p>
+                    <p>I've put it on hold to make time for other projects for the time being (sorry).</p>
 
                     <details class="info">
                         <summary>About the game</summary>
@@ -106,7 +99,7 @@
                 </article>
                 <article class="article-half future">
                     <h2>Sid's Adventure (re-do)<span>itch.io</span></h2>
-                    <p>I plan to (somehow) learn Godot and start work on a reboot/remake/rewhatever of <a href="https://lgplayer13.itch.io/sids-adventure-widescreen-port" target="_blank">Sid's Adventure</a>, sometime after George 1.5.</p>
+                    <p>I plan to (somehow) learn Godot and start work on a reboot/remake/rewhatever of <a href="https://lgplayer13.itch.io/sids-adventure-widescreen-port" target="_blank">Sid's Adventure</a>, sometime after George 2.</p>
                     <p>The re-do will span a few chapters, featuring a new character or two to follow along Sid. I have some ideas for the overarching story, but that's an issue for later.</p>
                     <p>Some concept art can be found <a href="/art/concepts.html">here</a>.</p>
                 </article>
@@ -130,7 +123,7 @@
                 </article>
             </main>
 
-            <a class="goHome" href="/index.html">&lt;- Go back home?</a>
+            <a class="goHome" href="/main.html">&lt;- Go back home?</a>
             
             <footer-component></footer-component>
         </div>

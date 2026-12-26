@@ -5,26 +5,14 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <style>
-            :root {
-                --bgGradient1: rgba(121, 154, 220, 0.87);
-                --bgGradient2: rgba(107, 93, 215, 0.87);
-                
-                --hue: #3d2e91;
-                --darkHue: #171136;
-                --bgHue: #eaf5ff;
-            }
+            article {overflow: hidden;}
 
-            .faq {
-                & h3::before {content: "Q. ";}
-                & p::before {content: "A. ";}
-            }
-
-            .faq p {
-                padding: 0 2em;
-                text-indent: 0;
+            dl {
+                & dt::before {content: "Q. ";}
+                & dd::before {content: "A. ";}
             }
 
             details {
@@ -45,67 +33,71 @@
                     <p class="lefty">Hello! This is the page where I answer questions frequently asked by no one. However, if you <i>do</i> have a question I should add, reach out via the methods listed below.</p>
                 </article>
 
-                <article class="article-wide faq">
+                <article class="article-wide">
                     <details class="big" name="faq" open>
                         <summary>General Questions</summary>
-
-                        <h3>How can I support you?</h3>
-                        <p>I'm unfortunately too young to have a PayPal or something like that, so I dunno. Subscribe to my Youtube channel or check out my other socials.</p>
-                        <h3>I like your art. Do you do commissions?</h3>
-                        <p>Nope. If you're that desperate for my artwork, draw something better. Literally everyone draws my characters better than I can.<br><small>I should really take an art class while I'm at it...</small></p>
-                        <h3>How can I check for new releases and updates?</h3>
-                        <p>Well, you've already made it to my web site, so I'd say you're in a good place for that.</p>
-                        <h3>How can I contact you?</h3>
-                        <p>Join my <a href="https://discord.gg/v7NaVBTwnD" target="_blank">Discord server</a> and shoot me a message. You can also sign my <a href="https://lgplayer13.atabook.org/">guestbook</a>.</p>
-                        <h3>Where are the secrets?</h3>
-                        <p>I forgot, although I <i>do</i> know they're kept in a folder called 'secrets'.</p>
+                        <dl>
+                            <dt>How can I support you?</dt>
+                            <dd>I'm unfortunately too young to have a PayPal or something like that, so I dunno. Subscribe to my Youtube channel or check out my other socials.</dd>
+                            <dt>I like your art. Do you do commissions?</dt>
+                            <dd>Nope. If you're that desperate for my artwork, draw something better. Literally everyone draws my characters better than I can. <small>I should really take an art class while I'm at it...</small></dd>
+                            <dt>How can I check for new releases and updates?</dt>
+                            <dd>Well, you've already made it to my web site, so I'd say you're in a good place for that.</dd>
+                            <dt>How can I contact you?</dt>
+                            <dd>Join my <a href="https://discord.gg/v7NaVBTwnD" target="_blank">Discord server</a> and shoot me a message. You can also sign my <a href="https://lgplayer13.atabook.org/">guestbook</a>.</dd>
+                            <dt>Where are the secrets?</dt>
+                            <dd>I forgot, although I <i>do</i> know they're kept in a folder called 'secrets'.</dd>
+                        </dl>
                     </details>
                     
                     <details class="big" name="faq">
                         <summary>Even More About Me</summary>
-
-                        <h3>I still don't know who you are. Care to explain?</h3>
-                        <p>Hi, I'm me. Welcome to my sanctum.</p>
-                        <h3>What's up with your old aliases?</h3>
-                        <p>I made the name 'LGameMaker13' back when I was a wee lad, and that name has somehow stuck with me all these years.<br>As much as I'd like to change it, I'm too creatively bankrupt to think of anything else.</p>
-                        <h3>When did you start making stuff online?</h3>
-                        <p>I "discovered" Scratch back in 2019, but I brushed it off for not being "real coding". A year later (during the pandemic), I revisited Scratch and found it to be quite the neat tool. Ever since then, I've been making games on there.<br>As for IGM, I started making a bunch of crappy, now-deleted clicker games back in 2019, until I lost interest and stopped. Then in 2022, I picked up coding in IGM again and started making actually decent stuff.</p>
-                        <h3>Where did your avatar come from?</h3>
-                        <p>That silly goober came from a now-deleted Scratch project. It was for an outro for all the animations I, admittedly, never made. Surprisingly, he's received some fan art before. He also canonically has a Creeper 2DS, just as I do.</p>
-                        <h3>How'd you learn to code?</h3>
-                        <p>Trial and error. It might take a long time to become "proficient", but it's worth the grind.</p>
+                        <dl>
+                            <dt>I still don't know who you are. Care to explain?</dt>
+                            <dd>Hi, I'm me. Welcome to my place.</dd>
+                            <dt>What's up with your old aliases?</dt>
+                            <dd>I made the name 'LGameMaker13' back when I was a wee lad, and that name has somehow stuck with me all these years.<br>As much as I'd like to change it, I'm too creatively bankrupt to think of anything else.</dd>
+                            <dt>When did you start making stuff online?</dt>
+                            <dd>I "discovered" Scratch back in 2019, but I brushed it off for not being "real coding". A year later (during the pandemic), I revisited Scratch and found it to be quite the neat tool. Ever since then, I've been making games on there.<br>As for IGM, I started making a bunch of crappy, now-deleted clicker games back in 2019, until I lost interest and stopped. Then in 2022, I picked up coding in IGM again and started making actually decent stuff.</dd>
+                            <dt>Where did your avatar come from?</dt>
+                            <dd>That silly goober came from a now-deleted Scratch project. It was for an outro for all the animations I, admittedly, never made. Surprisingly, he's received some fan art before. He also canonically has a Creeper 2DS, just as I do.</dd>
+                            <dt>How'd you learn to code?</dt>
+                            <dd>Trial and error. It might take a long time to become "proficient", but it's worth the grind.</dd>
+                        </dl>
                     </details>
 
                     <details class="big" name="faq">
                         <summary>The Web Site</summary>
-
-                        <h3>How did you make this place?</h3>
-                        <p>I use Neocities for hosting, GitHub for the repo, and VSCodium for coding.</p>
-                        <h3>Any external resources you use?</h3>
-                        <p>I also use W3Schools for HTML/JS tutorials, GIMP for image editing, and optiPNG for image compression</p>
-                        <h3>You're telling me you've NEVER used a layout builder?</h3>
-                        <p>Correct! I haven't used one because I thought it'd be more fun to make an entire website straight from scratch, especially considering my affiliation with CSS through Idle Game Maker. It actually ended up working out quite well.</p>
-                        <h3>What's with the version number? Shouldn't those just be for games?</h3>
-                        <p>Ever since I started making games back in 2019, I've always been obsessed with version numbers. Whether it's formatted X.Y or X.Y.Z, I'm all for it. (one-digit version numbers are no good, though.)</p>
-                        <h3>What's with the space between <i>web</i> and <i>site</i>?</h3>
-                        <p>I faintly remember making a typo during the early days of the site, which was an accidental space in the word 'website'. I thought it'd be funny to just roll with it, and it's stuck ever since.</p>
-                        <h3>Any other websites or HTML5 stuff you've made?</h3>
-                        <p>I mean, there's a now-defunct GitHub Pages version of this site. It was made on October 15, 2023, but my stupid ass deleted the repo shortly after v2.0 released.</p>
+                        <dl>
+                            <dt>How did you make this place?</dt>
+                            <dd>I use Neocities for hosting, GitHub for the repo, and VSCodium for coding.</dd>
+                            <dt>Any external resources you use?</dt>
+                            <dd>I also use W3Schools for web dev tutorials, GIMP for image editing, and optiPNG for image compression.</dd>
+                            <dt>You're telling me you've NEVER used a layout builder?</dt>
+                            <dd>Correct! I haven't used one because I thought it'd be more fun to make an entire website straight from scratch, especially considering my affiliation with CSS through Idle Game Maker. It actually ended up working out quite well.</dd>
+                            <dt>What's with the version number? Shouldn't those just be for games?</dt>
+                            <dd>Well, not necessarily. Version numbers can be applied to lots of things, and websites happen to be a good application. Cool number go up !</dd>
+                            <dt>What's with the space between <i>web</i> and <i>site</i>?</dt>
+                            <dd>I faintly remember making a typo during the early days of the site, which was an accidental space in the word 'website'. I thought it'd be funny to just roll with it, and it's stuck ever since.</dd>
+                            <dt>Any other websites or HTML5 stuff you've made?</dt>
+                            <dd>I mean, there's a now-defunct GitHub Pages version of this site. It was made on October 15, 2023, but my stupid ass deleted the repo shortly after v2.0 released.</dd>
+                        </dl>
                     </details>
                     
                     <details class="big" name="faq">
                         <summary>Games & Characters</summary>
-
-                        <h3>When did you come up with your characters?</h3>
-                        <p>I came up with George, Cory, and Greg in early 2021, and Sparky in mid 2021. The <a href="/games/sids-adventure">Sid's Adventure</a> characters were made in 2022 (one in mid 2023). My IGM games have no real characters so far.</p>
-                        <h3>Why are they all shapes?</h3>
-                        <p>I cannot draw. Limbs? Nooooo thank you.</p>
-                        <h3>Can I use your characters in my own games?</h3>
-                        <p>Go ahead! Just be sure to credit me.</p>
-                        <h3>Can I make fan art/fanfics of your characters?</h3>
-                        <p>Sure, just don't make it weird.</p>
-                        <h3>Can I make videos or stream myself playing your games?</h3>
-                        <p>Sure!</p>
+                        <dl>
+                            <dt>When did you come up with your characters?</dt>
+                            <dd>I came up with George, Cory, and Greg in early 2021, and Sparky in mid 2021. The <a href="/games/sids-adventure">Sid's Adventure</a> characters were made in 2022 (one in mid 2023). My IGM games have no real characters so far.</dd>
+                            <dt>Why are they all shapes?</dt>
+                            <dd>I can't draw. Limbs? Nooooo thank you.</dd>
+                            <dt>Can I use your characters in my own games?</dt>
+                            <dd>Go ahead! Just be sure to credit me.</dd>
+                            <dt>Can I make fan art/fanfics of your characters?</dt>
+                            <dd>Sure, just don't make it weird.</dd>
+                            <dt>Can I make videos or stream myself playing your games?</dt>
+                            <dd>Sure!</dd>
+                        </dl>
                     </details>
                 </article>
             </main>

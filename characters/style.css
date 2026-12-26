@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Varela&display=swap');
 
 :root {
     --hue: #198a58;
@@ -14,7 +14,7 @@ body {
     color: black;
     margin: 0;
     text-align: center;
-    font-family: "Varela Round", sans-serif;
+    font-family: "Varela", sans-serif;
     overflow-x: hidden;
 }
 
@@ -22,7 +22,7 @@ body {
 
 #container {
     position: relative;
-    margin: 0 auto;
+    margin: 1rem auto;
     max-width: 55rem;
     z-index: 1;
 
@@ -39,14 +39,16 @@ main {
     gap: 10px;
 }
 
-a:not(.off) {color: var(--linkHue);}
+a:not(.off) {color: var(--hue);}
 a:hover {text-decoration: none;}
 
 footer {
     background: var(--bgHue);
-    border: 3px solid var(--darkHue);
+    border: 1px solid black;
+    border-radius: 4px;
     margin-top: 10px;
     padding: 1em;
+    box-shadow: 0 2px black;
     
     & span {margin: 0 8px;}
     & a {color: black !important;}
@@ -54,35 +56,20 @@ footer {
 
 
 main > h1, article {
-    border: 3px solid var(--darkHue);
+    border: 1px solid black;
+    border-radius: 4px;
+    box-shadow: 0 2px black;
 }
 main > h1 {
     grid-column: 1 / -1;
     color: white;
     position: relative;
     background: var(--hue);
-    border-top: none;
+    border-radius: 4px;
     margin: 0;
     padding: 10px 4em;
     text-align: center;
-    text-shadow: 3px 3px rgba(19,19,19,0.75);
-
-    & span {
-        color: black;
-        position: absolute;
-        background: var(--bgHue);
-        border: 2px solid var(--darkHue);
-        padding: 5px 1em;
-        bottom: -8px;
-        right: -10px;
-        font-size: large;
-        text-shadow: none;
-        cursor: default;
-    }
-    & span::selection {
-        color: white !important;
-        background: var(--hue) !important;
-    }
+    text-shadow: 0 3px black;
 }
 
 /* ARTICLES (grid boxes) */
@@ -109,18 +96,23 @@ article {
     & > h1 {
         color: white;
         background: lightslategray;
+        border: 1px solid black;
+        border-radius: 4px;
         margin: 0;
-        padding: .25em .5em;
+        padding: .2em .5em;
         font-variant: small-caps;
-        text-shadow: 3px 3px darkslategray;
+        text-shadow: 0 3px darkslategray;
+        box-shadow: 0 2px black;
     }
 
     & > h2 {
         color: white;
-        background: var(--hue);
+        background: linear-gradient(90deg, var(--hue) 50%, transparent);
+        border-radius: 3px;
         margin: 0;
         padding: 5px 10px;
         font-size: 21px;
+        text-shadow: 0 2px black;
     }
     & > h2 span {
         margin-left: .5em;
@@ -157,31 +149,35 @@ aside {
     float: left;
     position: relative;
     margin-top: -3px;
-    margin-right: 12px;
+    margin-right: 8px;
     width: 30%;
     height: 90%;
 
     & img.big {
         display: block;
-        border: 2px solid var(--darkHue);
-        border-bottom-width: 1px;
+        border: 1px solid black;
+        border-bottom: none;
+        border-radius: 4px 4px 0 0;
         width: stretch;
         width: -moz-available;
-        box-shadow: 3px 3px var(--darkHue);
     }
     & img.small {
         position: absolute;
-        border: 2px solid var(--darkHue);
+        border: 1px solid black;
+        border-radius: 4px 0;
         width: 32px;
         top: 0;
+        box-shadow: 0 1px black;
     }
 }
 aside table {
-    background: var(--darkHue);
+    background: black;
+    border-spacing: 1px;
+    border-radius: 0 0 4px 4px;
     margin: 0;
     padding: 0;
     width: 100%;
-    box-shadow: 3px 3px var(--darkHue);
+    box-shadow: 0 2px black;
 
     & th, td {padding: .25em .5em;}
 
@@ -206,14 +202,19 @@ aside a, dt a {
     display: block;
     margin: 1em;
 
-    & q {margin-right: .5em;}
+    & q {
+        margin-right: .5em;
+        font-style: italic;
+    }
 }
 
 /* relationships */
 
 dl {
-    border: 2px solid var(--darkHue);
-    padding-top: 5px;
+    border: 1px solid var(--darkHue);
+    border-radius: 4px;
+    box-shadow: 0 1px black;
+    overflow: hidden;
     
     & dt {
         color: white;
@@ -246,7 +247,7 @@ dt::after {
 }
 dt.friend::after {
     content: "☀︎";
-    top: -2px;
+    top: -6px;
     font-size: 40px;
 }
 dt.partner::after {
@@ -256,12 +257,47 @@ dt.partner::after {
     font-size: xxx-large;
 }
 
+/* head back bubble */
+
+.bubble, .flexlinks a {
+    display: inline-block;
+    background: linear-gradient(to bottom, transparent 50%, rgb(27,27,27,0.1) 50% 100%), var(--bgHue);
+    border: 1px solid black;
+    border-radius: 4px;
+    margin: 5px 10px;
+    padding: 4px 1.5em;
+    width: fit-content;
+    font-size: large;
+    font-weight: bold;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 2px black;
+}
+.bubble:not(.off):hover, .hotlinks a:hover, .flexlinks a:hover {
+    color: white;
+    background: var(--hue);
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.headBack {
+    position: fixed;
+    margin: 0;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+}
+
 /* misc */
 
 p.lefty {padding: 0 1.17em;}
 p.centered-text {
     background: rgba(0,0,0,0.2);
     padding: 10px;
+}
+p.righty {
+    margin-bottom: 0;
+    text-align: right;
+    text-indent: 0;
 }
 
 small {

@@ -5,58 +5,49 @@
         <link rel="icon" href="https://lgplayer13.neocities.org/siteLogo.png" type="image/x-icon">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="/style3.css" type="text/css" media="all">
+        <link rel="stylesheet" href="/style4.css" type="text/css" media="all">
         <script src="/javascript/components.js" type="text/javascript" defer></script>
         <style>
             :root {
                 --hue: #912e2e;
-                --darkHue: #361111;
                 --bgHue: #f9dbdb;
             }
             body {
                 background: #ae444e;
                 animation: none;
             }
-            footer {--shadow: transparent;}
+            footer {--color: white;}
 
             /* actual page stuff */
 
-			main {
-				gap: 6px;
-				& h1 {
-					background: var(--hue);
-					border-radius: 2em;
-					margin: 0;
-					padding: 10px;
-					text-align: center;
-				}
-			}
-			h1 span {
-				position: absolute;
-				background: var(--hue);
-				border-radius: 12px 12px 0 0;
-				padding: 2px 20px 0;
-				top: -23px;
-				left: 35px;
-				font-size: large;
-				text-shadow: none;
-				box-shadow: 3px 3px var(--darkHue);
-				z-index: -1;
+            main {gap: 6px;}
 
-				& a {color: white !important;}
+			h1 {
+				text-align: center !important;
+				& span {
+					position: absolute;
+					background: var(--hue);
+					border: 1px solid black;
+					border-radius: 4px;
+					padding: 2px 20px 5px;
+					top: -27px;
+					left: 35px;
+					font-size: large;
+					text-shadow: none;
+					box-shadow: 3px 3px var(--darkHue);
+					z-index: -1;
+				}
+				& span a {color: white !important;}
 			}
             p {
 				padding: 0 1.17em !important;
 				text-indent: 0 !important;
 			}
-
-            .goHome {--bg: #e3a4b3;}
-            .bgimg {display: none;}
         </style>
     </head>
     <body>
         <div id="container">
-            <a class="bubble headBack" href="/index.html">Head home?</a>
+            <a class="bubble headBack" href="/main.html">Head home?</a>
 
             <main>
                 <h1>doodle gallery<span>back to <a href="/art.html">art gallery</a></span></h1>
